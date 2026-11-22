@@ -1,40 +1,143 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>Şehriban Demir</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #e3f2fd;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 700px;
-      margin: 40px auto;
-      background-color: #ffffff;
-      padding: 30px;
-      border-radius: 10px;
-      border-top: 6px solid #64b5f6;
-      box-shadow: 0 2px 8px rgba(100, 181, 246, 0.3);
-      text-align: center;
-    }
-    h2 {
-      font-size: 3em;
-      color: #1e88e5;
-      margin: 20px 0;
-    }
-    p {
-      font-size: 1.2em;
-      color: #37474f;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Şehriban Demir</title>
+<style>
+  :root {
+    --pembe: #F6CFD8;
+    --pembe-koyu: #E8A5B5;
+    --sari: #FFF1B0;
+    --sari-koyu: #F5DC7A;
+    --metin: #4A3B40;
+    --cizgi: #E8A5B5;
+    box-sizing: border-box;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #FFFFFF;
+    color: var(--metin);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  header {
+    background: linear-gradient(90deg, var(--pembe), var(--sari));
+    padding: 18px 24px;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .profil {
+    text-align: center;
+    flex: 0 0 240px;
+  }
+  .avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--pembe), var(--sari));
+    padding: 6px;
+    box-shadow: 0 4px 14px rgba(232, 165, 181, 0.35);
+  }
+  .avatar-ic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .avatar-ic svg { width: 70%; height: 70%; }
+  .isim {
+    margin-top: 18px;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  .zaman {
+    flex: 1 1 360px;
+    max-width: 420px;
+    position: relative;
+    padding-left: 8px;
+  }
+  .zaman::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(var(--pembe-koyu), var(--sari-koyu));
+    border-radius: 2px;
+  }
+  .kayit {
+    position: relative;
+    padding: 0 0 36px 44px;
+  }
+  .kayit:last-child { padding-bottom: 0; }
+  .kayit::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 4px solid var(--pembe-koyu);
+  }
+  .kayit:nth-child(2)::before { border-color: var(--sari-koyu); }
+  .kayit-baslik {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--pembe), var(--sari));
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  @media (max-width: 600px) {
+    main { flex-direction: column; align-items: center; }
+    .zaman { width: 100%; }
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <h2>Hakkımda</h2>
-    <p>Merhaba, ben Şehriban Demir. Sabahattin Zaim Üniversitesi Sosyal Hizmet ve Psikoloji 2. sınıf öğrencisiyim.</p>
-  </div>
+  <header>Şehriban Demir</header>
+  <main>
+    <section class="profil">
+      <div class="avatar">
+        <div class="avatar-ic">
+          <svg viewBox="0 0 100 100" aria-label="Profil resmi yok">
+            <rect width="100" height="100" fill="#FFFFFF"/>
+            <circle cx="50" cy="38" r="18" fill="#E8D5DA"/>
+            <path d="M18 88 C18 65 32 58 50 58 C68 58 82 65 82 88 Z" fill="#E8D5DA"/>
+          </svg>
+        </div>
+      </div>
+      <div class="isim">Şehriban Demir</div>
+    </section>
+    <section class="zaman">
+      <div class="kayit">
+        <span class="kayit-baslik">Sabahattin Zaim Üniversitesi Psikoloji (2026-)</span>
+      </div>
+      <div class="kayit">
+        <span class="kayit-baslik">Sabahattin Zaim Üniversitesi Sosyal Hizmet (2025-)</span>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
