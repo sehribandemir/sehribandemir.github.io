@@ -61,4 +61,270 @@
     background-origin: border-box;
     background-clip: padding-box, border-box;
     box-shadow: 0 12px 34px rgba(232, 160, 174, 0.35);
-    display: flex; align-items:
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-metin { text-align: center; margin-top: 22px; }
+  .hero-metin h1 { font-family: var(--serif); font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 700; color: var(--metin); }
+  .hero-metin p.alt { margin-top: 6px; color: var(--vurgu-koyu); font-weight: 600; letter-spacing: .02em; }
+  .hero-sag { max-width: 430px; display: flex; flex-direction: column; gap: 18px; }
+
+  .btn {
+    display: inline-block; margin-top: 8px; padding: 12px 30px; align-self: flex-start;
+    background: var(--gradyan); color: var(--metin); text-decoration: none;
+    border-radius: 999px; font-weight: 700;
+    box-shadow: 0 6px 16px rgba(232, 160, 174, 0.35);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(232, 160, 174, 0.45); }
+
+  /* Bölümler */
+  section { padding: 84px 6%; }
+  .bolum-zemin-acik { background: var(--zemin); }
+  .bolum-zemin-krem { background: linear-gradient(180deg, #fffdf9 0%, #fff7ea 100%); }
+  .bolum-baslik { text-align: center; margin-bottom: 46px; }
+  .bolum-baslik h2 {
+    font-family: var(--serif); font-size: 2rem; font-weight: 700; color: var(--metin);
+    display: inline-block; padding-bottom: 10px;
+    border-bottom: 4px solid transparent;
+    border-image: var(--gradyan) 1;
+  }
+  .bolum-baslik p { margin-top: 10px; color: var(--metin-acik); font-size: .98rem; }
+
+  /* Kartlar */
+  .kart-grid {
+    display: grid; gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  .kart {
+    background: var(--gradyan); padding: 26px 28px; border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(232, 160, 174, 0.18);
+    display: flex; flex-direction: column;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .kart:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(232, 160, 174, 0.3); }
+  .kart h3 { font-family: var(--serif); color: var(--vurgu-koyu); margin-bottom: 8px; font-size: 1.18rem; }
+  .kart p { flex: 1; }
+
+  /* Söz kutuları */
+  .soz {
+    background: var(--gradyan); padding: 34px 36px; border-radius: 16px; margin-bottom: 26px;
+    position: relative;
+  }
+  .soz::before {
+    content: "\201C"; position: absolute; top: 4px; left: 18px;
+    font-family: var(--serif); font-size: 4.5rem; color: var(--vurgu); opacity: .5; line-height: 1;
+  }
+  .soz blockquote { font-family: var(--serif); font-size: 1.12rem; font-style: italic; padding-left: 22px; }
+  .soz cite { display: block; margin-top: 12px; font-style: normal; font-size: .9rem; color: var(--vurgu-koyu); }
+
+  /* Eğitim zaman çizelgesi */
+  .zaman-cizgisi { position: relative; padding-left: 28px; max-width: 720px; margin: 0 auto; }
+  .zaman-cizgisi::before {
+    content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 3px;
+    background: var(--gradyan-dikey); border-radius: 3px;
+  }
+  .zaman-oge { position: relative; margin-bottom: 24px; }
+  .zaman-oge::before {
+    content: ""; position: absolute; left: -28px; top: 26px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--beyaz); border: 3px solid var(--vurgu);
+  }
+  .zaman-oge .kart { font-weight: 600; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .rozet {
+    background: var(--beyaz); color: var(--vurgu-koyu); font-size: .82rem; font-weight: 700;
+    padding: 4px 12px; border-radius: 999px;
+  }
+
+  /* Düşünce kartları */
+  .dusunce-kart { padding: 30px 32px; }
+  .dusunce-kart p + p { margin-top: 12px; }
+
+  /* Etiketler */
+  .etiketler { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .etiket {
+    background: var(--gradyan); color: var(--metin); padding: 9px 20px;
+    border-radius: 999px; font-weight: 600; font-size: .95rem;
+    box-shadow: 0 3px 10px rgba(232, 160, 174, 0.2);
+  }
+
+  /* İletişim */
+  .iletisim { text-align: center; }
+  .iletisim p { margin-bottom: 20px; font-size: 1.05rem; }
+
+  footer {
+    text-align: center; padding: 24px; color: var(--metin);
+    background: var(--gradyan); font-size: .9rem;
+  }
+
+  /* Kayarak belirme */
+  .belir { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .belir.gorundu { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .belir { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+  @media (max-width: 600px) {
+    nav a { margin-left: 6px; font-size: .85rem; padding: 4px 8px; }
+    .hero { padding: 60px 5%; gap: 40px; }
+    .avatar { width: 190px; height: 190px; }
+    section { padding: 64px 5%; }
+    .soz { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">★ Şehriban Demir</div>
+  <nav>
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#sosyal-hizmet">Sosyal Hizmet</a>
+    <a href="#psikoloji">Psikoloji</a>
+    <a href="#egitim">Eğitim</a>
+    <a href="#biraz-ben">Biraz Ben</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+</header>
+
+<div class="hero" id="hakkimda">
+  <div>
+    <div class="avatar">
+      <svg width="170" height="170" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="80" r="30" fill="#e8d4dc"/><path d="M52 178c0-34 21-56 48-56s48 22 48 56z" fill="#e8d4dc"/><g transform="translate(158 52)"><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(288)"/><circle r="5" fill="#fff1a8"/></g><g transform="translate(44 164)"><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(288)"/><circle r="5" fill="#fff1a8"/></g><g transform="translate(160 150) scale(0.6)"><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#f7c6d4" transform="rotate(288)"/><circle r="5" fill="#fff1a8"/></g><circle cx="30" cy="100" r="3" fill="#fff1a8"/><circle cx="172" cy="100" r="2.5" fill="#fff1a8"/><circle cx="40" cy="40" r="2.5" fill="#f7c6d4"/></svg>
+    </div>
+    <div class="hero-metin">
+      <h1>Şehriban Demir</h1>
+      <p class="alt">Sosyal Hizmet ve Psikoloji öğrencisi</p>
+    </div>
+  </div>
+  <div class="hero-sag">
+    <div class="kart belir">
+      <h3>Kim Olduğum</h3>
+      <p>16 Mart 2006'da doğdum. Ortaokuldan beri psikoloji okumayı hayal ettim; bu amaç doğrultusunda 2025 yılında Sosyal Hizmet'i kazandım ve bir yıl sonra Psikoloji'den çap yapma hakkı kazandım. Şu anda bu iki bölümdeki öğrenimime devam ediyorum.</p>
+    </div>
+    <div class="kart belir">
+      <h3>Hedeflerim</h3>
+      <p>İleride hem sosyal çalışmacı hem de psikolog olarak herkese faydalı olmayı hedefliyorum. İki mesleğin ortak noktalarını birleştirerek insanların hayatına dokunmak, onların yalnız olmadığını hissettirmek istiyorum. Öğrendiklerimi her zaman ihtiyaç duyan insanlar için kullanmak en büyük hayalim.</p>
+    </div>
+    <div class="kart belir">
+      <h3>Değerlerim</h3>
+      <p>Empati, saygı ve sıcakkanlılık. Sosyal biri olmam insanlarla olan iletişimimi kolaylaştırıyor.</p>
+    </div>
+    <a class="btn" href="#egitim">Eğitimime Git</a>
+  </div>
+</div>
+
+<section id="egitim" class="bolum-zemin-acik">
+  <div class="bolum-baslik belir"><h2>Eğitim</h2><p>Akademik yolculuğum</p></div>
+  <div class="zaman-cizgisi">
+    <div class="zaman-oge belir">
+      <div class="kart">
+        <span>İstanbul Sabahattin Zaim Üniversitesi · Psikoloji (çift ana dal)</span>
+        <span class="rozet">2026 – · Devam ediyor</span>
+      </div>
+    </div>
+    <div class="zaman-oge belir">
+      <div class="kart">
+        <span>İstanbul Sabahattin Zaim Üniversitesi · Sosyal Hizmet</span>
+        <span class="rozet">2025 – · Devam ediyor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sosyal-hizmet" class="bolum-zemin-krem">
+  <div class="bolum-baslik belir"><h2>Sosyal Hizmet Hakkında</h2></div>
+  <div class="soz belir">
+    <blockquote>"Kişinin kazandığı iyilik, herkes için kazanılmadıkça güvencede değildir."</blockquote>
+    <cite>Jane Addams (Türkçe'ye uyarlanmıştır)</cite>
+  </div>
+  <div class="kart dusunce-kart belir">
+    <h3>Benim Düşüncelerim</h3>
+    <p>Gerçek destek, birini düzeltmeye çalışmak değil, onu olduğu gibi anlamaya çalışmaktır.</p>
+  </div>
+</section>
+
+<section id="psikoloji" class="bolum-zemin-acik">
+  <div class="bolum-baslik belir"><h2>Psikoloji Hakkında</h2></div>
+  <div class="soz belir">
+    <blockquote>"Kendimi olduğum gibi kabul ettiğimde değişebildiğimi fark ettim."</blockquote>
+    <cite>Carl Rogers'ın düşüncesinden esinlenilmiştir</cite>
+  </div>
+  <div class="kart dusunce-kart belir">
+    <h3>Benim Düşüncelerim</h3>
+    <p>Kendimi takdir etmenin, başkasının beni takdir etmesinden daha değerli olduğunu öğrendim.</p>
+  </div>
+</section>
+
+<section id="biraz-ben" class="bolum-zemin-krem">
+  <div class="bolum-baslik belir"><h2>Biraz Daha Ben</h2><p>Dışarıdaki hayatımdan küçük notlar</p></div>
+  <div class="kart-grid">
+    <div class="kart belir">
+      <h3>Sevdiğim Kitaplar</h3>
+      <ul style="list-style: none;">
+        <li>Beyaz Geceler</li>
+        <li>Gurur ve Önyargı</li>
+      </ul>
+    </div>
+    <div class="kart belir">
+      <h3>Sevdiğim Dizi</h3>
+      <p>Daily Dose of Sunshine</p>
+    </div>
+    <div class="kart belir">
+      <h3>Günlük Rutinim</h3>
+      <p>Şu an öğrenci olduğum için günlerim okul ve ödev yapmakla geçiyor. Bu dönem, bilgiyi adım adım öğrenmenin ve kendimi geliştirmenin değerini gösterdiği bir dönem. Boş zamanlarımda kedilerle vakit geçirmeyi çok severim.</p>
+    </div>
+    <div class="kart belir">
+      <h3>Küçük Bir Hayalim</h3>
+      <p>İleride istediğim ülkelere gidebilmek ve akademisyen olmak.</p>
+    </div>
+  </div>
+  <div class="etiketler belir" style="margin-top: 40px;">
+    <span class="etiket">🐱 Kediler</span>
+    <span class="etiket">☕ Kahve</span>
+    <span class="etiket">🎧 Müzik</span>
+    <span class="etiket">📖 Kitaplar</span>
+    <span class="etiket">🌿 Doğa</span>
+    <span class="etiket">🌸 Çiçek çizmek</span>
+    <span class="etiket">🎨 Sanat</span>
+  </div>
+</section>
+
+<section id="iletisim" class="bolum-zemin-krem iletisim">
+  <div class="bolum-baslik belir"><h2>İletişim</h2></div>
+  <p class="belir">Benimle iletişime geçmek ister misin?</p>
+  <a class="btn belir" href="mailto:050325034@std.izu.edu.tr" style="align-self:center;">E-posta Gönder</a>
+</section>
+
+<footer>
+  © 2026 · Şehriban Demir
+</footer>
+
+<script>
+  // Bölümler ekrana geldikçe kayarak belirir
+  const belirler = document.querySelectorAll('.belir');
+  const gozlemci = new IntersectionObserver((girdiler) => {
+    girdiler.forEach((g) => {
+      if (g.isIntersecting) {
+        g.target.classList.add('gorundu');
+        gozlemci.unobserve(g.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  belirler.forEach((el) => gozlemci.observe(el));
+
+  // Menüde bulunulan bölüm vurgulanır
+  const linkler = document.querySelectorAll('nav a');
+  const bolumler = [...linkler].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const aktifGozlemci = new IntersectionObserver((girdiler) => {
+    girdiler.forEach((g) => {
+      if (g.isIntersecting) {
+        linkler.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + g.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  bolumler.forEach((b) => aktifGozlemci.observe(b));
+</script>
+
+</body>
+</html>
