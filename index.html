@@ -169,7 +169,7 @@
     box-shadow: 0 3px 10px var(--golge-renk);
   }
 
-  /* Çiçek çizimleri galerisi */
+  /* Çizim galerisi */
   .galeri { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .galeri figure {
     background: var(--gradyan); padding: 12px; border-radius: 16px;
@@ -237,7 +237,7 @@
       <a href="#sosyal-hizmet">Sosyal Hizmet</a>
       <a href="#psikoloji">Psikoloji</a>
       <a href="#biraz-ben">Biraz Ben</a>
-      <a href="#cicekler">Çiçek Çizimleri</a>
+      <a href="#cizimler">Çizimlerim</a>
       <a href="#iletisim">İletişim</a>
     </nav>
     <div class="header-araclar">
@@ -444,32 +444,52 @@
     </div>
   </section>
 
-  <!-- ÇİÇEK ÇİZİMLERİ: Resimler images klasöründe cizim5.jpg, cizim2.jpg, cizim3.jpg, cizim6.jpg, cizim7.jpg, cizim1.jpg adlarıyla olmalı -->
-  <section id="cicekler" class="bolum-zemin-acik">
-    <div class="bolum-baslik"><h2>Çiçek Çizimlerim</h2><p>Kalemle ve boya kalemleriyle yaptığım çiçekler</p></div>
+  <!-- ÇİZİMLER: Resimler images klasöründe cizim1.jpg ... cizim12.jpg (cizim4 yok) olarak olmalı -->
+  <section id="cizimler" class="bolum-zemin-acik">
+    <div class="bolum-baslik"><h2>Çizimlerim</h2><p>Kalemle ve boya kalemleriyle yaptığım çizimler</p></div>
     <div class="galeri">
       <figure>
-        <div class="resim-kutu"><img src="images/cizim5.jpg" alt="Kiraz çiçeği dalı" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim8.jpg" alt="Mantar evi çizimi" loading="lazy"></div>
+        <figcaption>Mantar Evi</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/cizim9.jpg" alt="Fener çizimi" loading="lazy"></div>
+        <figcaption>Fener</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/cizim10.jpg" alt="Şömineli oda çizimi" loading="lazy"></div>
+        <figcaption>Şömineli Oda</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/cizim11.jpg" alt="Çiçekli ev çizimi" loading="lazy"></div>
+        <figcaption>Çiçekli Ev</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/cizim12.jpg" alt="Mantar köyü karakalem çizimi" loading="lazy"></div>
+        <figcaption>Mantar Köyü</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/cizim5.jpg" alt="Kiraz çiçeği dalı çizimi" loading="lazy"></div>
         <figcaption>Kiraz Çiçeği Dalı</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/cizim2.jpg" alt="Mavi çan çiçekleri" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim2.jpg" alt="Mavi çan çiçekleri çizimi" loading="lazy"></div>
         <figcaption>Mavi Çan Çiçekleri</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/cizim3.jpg" alt="Zambaklar" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim3.jpg" alt="Zambaklar çizimi" loading="lazy"></div>
         <figcaption>Zambaklar</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/cizim6.jpg" alt="Pembe zambaklar" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim6.jpg" alt="Pembe zambaklar çizimi" loading="lazy"></div>
         <figcaption>Pembe Zambaklar</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/cizim7.jpg" alt="Lotus çiçekleri" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim7.jpg" alt="Lotus çiçekleri çizimi" loading="lazy"></div>
         <figcaption>Lotus Çiçekleri</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/cizim1.jpg" alt="Kırmızı örümcek zambağı" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim1.jpg" alt="Kırmızı örümcek zambağı çizimi" loading="lazy"></div>
         <figcaption>Kırmızı Örümcek Zambağı</figcaption>
       </figure>
     </div>
@@ -519,7 +539,7 @@
     });
   });
 
-  // Çiçek çizimlerini büyütme
+  // Çizimleri büyütme
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   document.querySelectorAll('.galeri .resim-kutu').forEach((kutu) => {
