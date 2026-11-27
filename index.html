@@ -3,14 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Önizleme — Şehriban Demir | Kişisel Site</title>
+<title>Şehriban Demir | Kişisel Site</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { margin: 0; padding: 0; }
   .site-kapsayici {
-    --pudra: #f7d1d9;
-    --sari: #fff1a8;
     --gradyan: linear-gradient(90deg, #f7d1d9 0%, #fde3c0 50%, #fff1a8 100%);
     --gradyan-dikey: linear-gradient(160deg, #f7d1d9 0%, #fff1a8 100%);
     --vurgu: #e8a0ae;
@@ -23,7 +21,6 @@
     --hero-isik-1: #fff1a8;
     --hero-isik-2: #f7d1d9;
     --avatar-ic: #ffffff;
-    --kontrol-arka: rgba(255, 255, 255, 0.75);
     --golge-renk: rgba(232, 160, 174, 0.28);
     --serif: Georgia, "Times New Roman", serif;
     --sans: "Segoe UI", Tahoma, Arial, sans-serif;
@@ -33,35 +30,6 @@
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     min-height: 100%;
-    transition: background .25s, color .25s;
-  }
-  .site-kapsayici[data-theme="dark"] {
-    --pudra: #5a3844;
-    --sari: #5a5027;
-    --gradyan: linear-gradient(90deg, #4f313c 0%, #4e3f2c 50%, #4f4725 100%);
-    --gradyan-dikey: linear-gradient(160deg, #e8a0ae 0%, #e8cf7a 100%);
-    --vurgu: #e8a0ae;
-    --vurgu-koyu: #f4bcc7;
-    --metin: #f5eaef;
-    --metin-acik: #cbb8c0;
-    --beyaz: #1a1417;
-    --zemin: #21191d;
-    --zemin-krem: linear-gradient(180deg, #21191d 0%, #281f22 100%);
-    --hero-isik-1: rgba(90, 80, 39, 0.45);
-    --hero-isik-2: rgba(90, 56, 68, 0.55);
-    --avatar-ic: #281f24;
-    --kontrol-arka: rgba(26, 20, 23, 0.55);
-    --golge-renk: rgba(0, 0, 0, 0.42);
-  }
-
-  .onizleme-serit {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 8px 16px; font-size: 12px;
-    background: #2b2226; color: #f5eaef; border-bottom: 1px solid rgba(255,255,255,0.12);
-  }
-  .onizleme-serit .sekme {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 8px; font-weight: 600;
   }
 
   header {
@@ -73,7 +41,6 @@
     box-shadow: 0 2px 14px var(--golge-renk);
   }
   header .logo { color: var(--vurgu-koyu); font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
-  .header-araclar { display: flex; align-items: center; gap: 10px; }
   nav { display: flex; flex-wrap: wrap; align-items: center; }
   nav a {
     color: var(--metin); text-decoration: none; margin-left: 10px;
@@ -84,14 +51,11 @@
   .ikon-btn {
     display: inline-flex; align-items: center; justify-content: center;
     width: 38px; height: 38px; border: 0; border-radius: 10px;
-    background: var(--kontrol-arka); color: var(--vurgu-koyu);
+    background: rgba(255, 255, 255, 0.75); color: var(--vurgu-koyu);
     cursor: pointer; transition: background .2s, transform .2s;
   }
   .ikon-btn:hover { background: var(--beyaz); transform: translateY(-1px); }
   .menu-btn { display: none; }
-  .tema-btn .ikon-gunes { display: none; }
-  .site-kapsayici[data-theme="dark"] .tema-btn .ikon-ay { display: none; }
-  .site-kapsayici[data-theme="dark"] .tema-btn .ikon-gunes { display: block; }
 
   .hero {
     display: flex; align-items: center; justify-content: center;
@@ -182,6 +146,37 @@
     border-radius: 999px; font-weight: 600; font-size: .93rem;
     box-shadow: 0 3px 10px var(--golge-renk);
   }
+
+  /* Çiçek çizimleri galerisi */
+  .galeri { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .galeri figure {
+    background: var(--gradyan); padding: 12px; border-radius: 16px;
+    box-shadow: 0 6px 18px var(--golge-renk);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .galeri figure:hover { transform: translateY(-4px); box-shadow: 0 12px 26px var(--golge-renk); }
+  .galeri .resim-kutu {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+    background: var(--beyaz); cursor: zoom-in;
+  }
+  .galeri img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .galeri figcaption {
+    margin-top: 10px; text-align: center; font-size: .9rem; color: var(--metin); font-weight: 600;
+  }
+
+  /* Büyütme penceresi */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(40, 28, 34, 0.85);
+  }
+  .lightbox.acik { display: flex; }
+  .lightbox img { max-width: 95%; max-height: 90vh; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+  .lightbox-kapat {
+    position: absolute; top: 16px; right: 20px; background: none; border: 0;
+    color: #fff; font-size: 2.2rem; cursor: pointer; line-height: 1;
+  }
+
   .iletisim { text-align: center; }
   .iletisim p { margin-bottom: 20px; font-size: 1.05rem; }
   .iletisim-butonlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -210,14 +205,7 @@
 </style>
 </head>
 <body>
-<div class="site-kapsayici" data-theme="light">
-  <div class="onizleme-serit">
-    <div class="sekme">
-      <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="#f7d1d9" stroke="#e8a0ae" stroke-width="3"/>
-        <path d="M32 13l5.7 11.6 12.8 1.9-9.2 9 2.2 12.7L32 42.2l-11.5 6 2.2-12.7-9.2-9 12.8-1.9z" fill="#c9788a"/>
-      </svg>
-
+<div class="site-kapsayici">
 
   <header>
     <div class="logo">★ Şehriban Demir</div>
@@ -227,21 +215,10 @@
       <a href="#sosyal-hizmet">Sosyal Hizmet</a>
       <a href="#psikoloji">Psikoloji</a>
       <a href="#biraz-ben">Biraz Ben</a>
+      <a href="#cicekler">Çiçek Çizimleri</a>
       <a href="#iletisim">İletişim</a>
     </nav>
     <div class="header-araclar">
-      <button class="ikon-btn tema-btn" type="button" aria-pressed="false" aria-label="Koyu temaya geç" title="Tema değiştir">
-        <svg class="ikon-ay" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg class="ikon-gunes" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
-          <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
-          <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
-          <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>
-        </svg>
-      </button>
       <button class="ikon-btn menu-btn" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <line x1="4" y1="7" x2="20" y2="7"/>
@@ -433,7 +410,42 @@
     </div>
   </section>
 
-  <section id="iletisim" class="bolum-zemin-acik iletisim">
+  <!-- ÇİÇEK ÇİZİMLERİ: Resimler images klasörüne sanat-1.jpg ... sanat-7.jpg olarak konmalı -->
+  <section id="cicekler" class="bolum-zemin-acik">
+    <div class="bolum-baslik"><h2>Çiçek Çizimlerim</h2><p>Kalemle ve boya kalemleriyle yaptığım çiçekler</p></div>
+    <div class="galeri">
+      <figure>
+        <div class="resim-kutu"><img src="images/sanat-1.jpg" alt="Kiraz çiçeği dalı" loading="lazy"></div>
+        <figcaption>Kiraz Çiçeği Dalı</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/sanat-2.jpg" alt="Mavi çan çiçekleri" loading="lazy"></div>
+        <figcaption>Mavi Çan Çiçekleri</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/sanat-3.jpg" alt="Zambak ve mavi çiçek" loading="lazy"></div>
+        <figcaption>Zambaklar</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/sanat-4.jpg" alt="Renkli çiçek dalı" loading="lazy"></div>
+        <figcaption>Renkli Çiçek Dalı</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/sanat-5.jpg" alt="Lotus çiçekleri" loading="lazy"></div>
+        <figcaption>Lotus Çiçekleri</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/sanat-6.jpg" alt="Pembe zambaklar" loading="lazy"></div>
+        <figcaption>Pembe Zambaklar</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/sanat-7.jpg" alt="Kırmızı örümcek zambağı" loading="lazy"></div>
+        <figcaption>Kırmızı Örümcek Zambağı</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="iletisim" class="bolum-zemin-krem iletisim">
     <div class="bolum-baslik"><h2>İletişim</h2></div>
     <p>Benimle iletişime geçmek ister misin?</p>
     <div class="iletisim-butonlar">
@@ -446,16 +458,12 @@
   <footer>© 2026 · Şehriban Demir</footer>
 </div>
 
-<script>
-  const kapsayici = document.querySelector('.site-kapsayici');
-  const temaBtn = document.querySelector('.tema-btn');
-  temaBtn.addEventListener('click', () => {
-    const koyu = kapsayici.getAttribute('data-theme') !== 'dark';
-    kapsayici.setAttribute('data-theme', koyu ? 'dark' : 'light');
-    temaBtn.setAttribute('aria-pressed', String(koyu));
-    temaBtn.setAttribute('aria-label', koyu ? 'Açık temaya geç' : 'Koyu temaya geç');
-  });
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Resim büyütme">
+  <button class="lightbox-kapat" type="button" id="lightbox-kapat" aria-label="Kapat">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
 
+<script>
   const menuBtn = document.querySelector('.menu-btn');
   const menu = document.getElementById('ana-menu');
   const menuDurum = (acik) => {
@@ -471,6 +479,26 @@
     });
   });
 
+  // Çiçek çizimlerini büyütme
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.galeri .resim-kutu').forEach((kutu) => {
+    kutu.addEventListener('click', () => {
+      const img = kutu.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('acik');
+    });
+  });
+  const lightboxKapat = () => {
+    lightbox.classList.remove('acik');
+    lightboxImg.src = '';
+  };
+  document.getElementById('lightbox-kapat').addEventListener('click', lightboxKapat);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightboxKapat(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightboxKapat(); });
+
+  // E-posta kopyalama
   const kopyalaBtn = document.getElementById('kopyala-btn');
   const kopyaDurum = document.getElementById('kopya-durum');
   let kopyaZamanlayici;
