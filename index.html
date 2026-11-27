@@ -4,14 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Şehriban Demir | Kişisel Site</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7d1d9'/%3E%3Cstop offset='50%25' stop-color='%23fde3c0'/%3E%3Cstop offset='100%25' stop-color='%23fff1a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)' stroke='%23e8a0ae' stroke-width='2.5'/%3E%3Cpath d='M32 13l5.7 11.6 12.8 1.9-9.2 9 2.2 12.7L32 42.2l-11.5 6 2.2-12.7-9.2-9 12.8-1.9z' fill='%23c9788a' stroke='%23fffdf9' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script>
-  try {
-    if (localStorage.getItem('tema') === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  } catch (e) {}
-</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -29,16 +21,19 @@
     --hero-isik-1: #fff1a8;
     --hero-isik-2: #f7d1d9;
     --avatar-ic: #ffffff;
-<<<<<<< HEAD
     --kontrol-arka: rgba(255, 255, 255, 0.75);
     --golge-renk: rgba(232, 160, 174, 0.28);
     --serif: Georgia, "Times New Roman", serif;
     --sans: "Segoe UI", Tahoma, Arial, sans-serif;
-    color-scheme: light;
+    font-family: var(--sans);
+    color: var(--metin);
+    background: var(--beyaz);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+    transition: background .25s, color .25s;
   }
-  :root[data-theme="dark"] {
-    --pudra: #5a3844;
-    --sari: #5a5027;
+  .site-kapsayici[data-theme="dark"] {
     --gradyan: linear-gradient(90deg, #4f313c 0%, #4e3f2c 50%, #4f4725 100%);
     --gradyan-dikey: linear-gradient(160deg, #e8a0ae 0%, #e8cf7a 100%);
     --vurgu: #e8a0ae;
@@ -53,26 +48,6 @@
     --avatar-ic: #281f24;
     --kontrol-arka: rgba(26, 20, 23, 0.55);
     --golge-renk: rgba(0, 0, 0, 0.42);
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body {
-=======
-    --golge-renk: rgba(232, 160, 174, 0.28);
-    --serif: Georgia, "Times New Roman", serif;
-    --sans: "Segoe UI", Tahoma, Arial, sans-serif;
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
-    font-family: var(--sans);
-    color: var(--metin);
-    background: var(--beyaz);
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
-<<<<<<< HEAD
-    transition: background .25s, color .25s;
-=======
-    min-height: 100%;
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   }
 
   header {
@@ -84,10 +59,7 @@
     box-shadow: 0 2px 14px var(--golge-renk);
   }
   header .logo { color: var(--vurgu-koyu); font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
-<<<<<<< HEAD
   .header-araclar { display: flex; align-items: center; gap: 10px; }
-=======
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   nav { display: flex; flex-wrap: wrap; align-items: center; }
   nav a {
     color: var(--metin); text-decoration: none; margin-left: 10px;
@@ -98,40 +70,24 @@
   .ikon-btn {
     display: inline-flex; align-items: center; justify-content: center;
     width: 38px; height: 38px; border: 0; border-radius: 10px;
-<<<<<<< HEAD
     background: var(--kontrol-arka); color: var(--vurgu-koyu);
-=======
-    background: rgba(255, 255, 255, 0.75); color: var(--vurgu-koyu);
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
     cursor: pointer; transition: background .2s, transform .2s;
   }
   .ikon-btn:hover { background: var(--beyaz); transform: translateY(-1px); }
   .menu-btn { display: none; }
-<<<<<<< HEAD
   .tema-btn .ikon-gunes { display: none; }
-  :root[data-theme="dark"] .tema-btn .ikon-ay { display: none; }
-  :root[data-theme="dark"] .tema-btn .ikon-gunes { display: block; }
-=======
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
+  .site-kapsayici[data-theme="dark"] .tema-btn .ikon-ay { display: none; }
+  .site-kapsayici[data-theme="dark"] .tema-btn .ikon-gunes { display: block; }
 
   .hero {
     display: flex; align-items: center; justify-content: center;
-<<<<<<< HEAD
-    flex-wrap: wrap; gap: 60px;
-    padding: 80px 6%;
-=======
     flex-wrap: wrap; gap: 48px;
     padding: 64px 6%;
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
     background: radial-gradient(ellipse at top left, var(--hero-isik-1) 0%, transparent 55%),
                 radial-gradient(ellipse at bottom right, var(--hero-isik-2) 0%, transparent 55%), var(--zemin);
   }
   .avatar {
-<<<<<<< HEAD
-    width: 230px; height: 230px; border-radius: 50%;
-=======
     width: 220px; height: 220px; border-radius: 50%; margin: 0 auto;
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
     background-image: linear-gradient(var(--avatar-ic), var(--avatar-ic)), var(--gradyan-dikey);
     border: 6px solid transparent;
     background-origin: border-box;
@@ -157,11 +113,7 @@
   section { padding: 72px 6%; }
   .bolum-zemin-acik { background: var(--zemin); }
   .bolum-zemin-krem { background: var(--zemin-krem); }
-<<<<<<< HEAD
-  .bolum-baslik { text-align: center; margin-bottom: 46px; }
-=======
   .bolum-baslik { text-align: center; margin-bottom: 40px; }
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   .bolum-baslik h2 {
     font-family: var(--serif); font-size: 1.85rem; font-weight: 700; color: var(--metin);
     display: inline-block; padding-bottom: 10px;
@@ -172,21 +124,13 @@
 
   .kart-grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
   .kart {
-<<<<<<< HEAD
-    background: var(--gradyan); padding: 26px 28px; border-radius: 16px;
-=======
     background: var(--gradyan); padding: 24px 26px; border-radius: 16px;
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
     box-shadow: 0 6px 18px var(--golge-renk);
     display: flex; flex-direction: column;
     transition: transform .3s, box-shadow .3s;
   }
   .kart:hover { transform: translateY(-4px); box-shadow: 0 12px 26px var(--golge-renk); }
-<<<<<<< HEAD
-  .kart h3 { font-family: var(--serif); color: var(--vurgu-koyu); margin-bottom: 8px; font-size: 1.18rem; }
-=======
   .kart h3 { font-family: var(--serif); color: var(--vurgu-koyu); margin-bottom: 8px; font-size: 1.15rem; }
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   .kart p { flex: 1; }
   .kart ul { list-style: none; }
 
@@ -217,74 +161,6 @@
     background: var(--beyaz); color: var(--vurgu-koyu); font-size: .82rem; font-weight: 700;
     padding: 4px 12px; border-radius: 999px;
   }
-<<<<<<< HEAD
-
-  /* Düşünce kartları */
-  .dusunce-kart { padding: 30px 32px; }
-  .dusunce-kart p + p { margin-top: 12px; }
-
-  /* Çizim Galerisi */
-  .galeri-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 28px;
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-  .polaroid {
-    background: #fff;
-    padding: 12px 12px 36px 12px;
-    box-shadow: 0 6px 24px var(--golge-renk), 0 1px 4px rgba(0,0,0,0.08);
-    border-radius: 4px;
-    transition: transform .35s ease, box-shadow .35s ease;
-    cursor: default;
-  }
-  .polaroid:hover {
-    transform: rotate(0deg) translateY(-6px) scale(1.03);
-    box-shadow: 0 16px 40px var(--golge-renk), 0 2px 8px rgba(0,0,0,0.12);
-  }
-  .polaroid:nth-child(odd)  { transform: rotate(-1.4deg); }
-  .polaroid:nth-child(even) { transform: rotate(1.2deg); }
-  .polaroid:nth-child(odd):hover  { transform: rotate(0deg) translateY(-6px) scale(1.03); }
-  .polaroid:nth-child(even):hover { transform: rotate(0deg) translateY(-6px) scale(1.03); }
-  .polaroid img {
-    width: 100%; aspect-ratio: 3/4; object-fit: cover;
-    display: block; border-radius: 2px;
-    filter: contrast(1.04) brightness(1.03) saturate(1.08);
-  }
-  .polaroid-alt {
-    text-align: center; margin-top: 10px;
-    font-family: var(--serif); font-size: .88rem;
-    color: var(--metin-acik); letter-spacing: .02em;
-  }
-  :root[data-theme="dark"] .polaroid { background: #2a2026; }
-
-  /* Işıklı bölüm ayırıcı */
-  .bolum-ayirac {
-    height: 48px; width: 100%;
-    background: linear-gradient(180deg, transparent 0%, var(--pudra) 50%, transparent 100%);
-    opacity: .22; pointer-events: none;
-  }
-
-  /* Yukarı çık butonu */
-  .yukari-btn {
-    position: fixed; bottom: 28px; right: 28px; z-index: 30;
-    width: 44px; height: 44px; border-radius: 50%;
-    background: var(--gradyan); color: var(--metin);
-    border: none; cursor: pointer; display: none; align-items: center; justify-content: center;
-    box-shadow: 0 4px 16px var(--golge-renk);
-    transition: transform .25s, opacity .25s;
-  }
-  .yukari-btn.gorunur { display: flex; }
-  .yukari-btn:hover { transform: translateY(-3px); }
-
-  /* Etiketler */
-  .etiketler { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 40px; }
-  .etiket {
-    background: var(--gradyan); color: var(--metin); padding: 9px 20px;
-    border-radius: 999px; font-weight: 600; font-size: .95rem;
-    box-shadow: 0 3px 10px var(--golge-renk);
-=======
   .dusunce-kart { padding: 28px 30px; }
   .etiketler { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px; }
   .etiket {
@@ -321,7 +197,6 @@
   .lightbox-kapat {
     position: absolute; top: 16px; right: 20px; background: none; border: 0;
     color: #fff; font-size: 2.2rem; cursor: pointer; line-height: 1;
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   }
 
   .iletisim { text-align: center; }
@@ -332,30 +207,14 @@
     font-family: inherit; font-size: 1rem; cursor: pointer;
     background: var(--beyaz); color: var(--vurgu-koyu);
     border: 2px solid var(--vurgu);
-<<<<<<< HEAD
   }
   .btn-ikincil:hover { background: var(--zemin); }
   .iletisim .kopya-durum {
     margin: 14px 0 0; min-height: 1.4em;
     font-size: .9rem; font-weight: 600; color: var(--vurgu-koyu);
   }
-
-  footer {
-    text-align: center; padding: 24px; color: var(--metin);
-    background: var(--gradyan); font-size: .9rem;
-=======
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
-  }
-  .btn-ikincil:hover { background: var(--zemin); }
-  .iletisim .kopya-durum {
-    margin: 14px 0 0; min-height: 1.4em;
-    font-size: .9rem; font-weight: 600; color: var(--vurgu-koyu);
-  }
-<<<<<<< HEAD
-=======
   footer { text-align: center; padding: 22px; color: var(--metin); background: var(--gradyan); font-size: .9rem; }
 
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   @media (max-width: 720px) {
     .menu-btn { display: inline-flex; }
     nav {
@@ -364,143 +223,12 @@
     }
     nav.acik { display: flex; }
     nav a { margin-left: 0; padding: 8px 14px; font-size: .95rem; }
-<<<<<<< HEAD
-  }
-  @media (max-width: 600px) {
-    .hero { padding: 60px 5%; gap: 40px; }
-    .avatar { width: 190px; height: 190px; }
-    section { padding: 64px 5%; }
-    .soz { padding: 28px 24px; }
-=======
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   }
 </style>
 </head>
 <body>
-<div class="site-kapsayici">
+<div class="site-kapsayici" data-theme="light">
 
-<<<<<<< HEAD
-<header>
-  <div class="logo">★ Şehriban Demir</div>
-  <nav id="ana-menu" aria-label="Ana menü">
-    <a href="#hakkimda">Hakkımda</a>
-    <a href="#egitim">Eğitim</a>
-    <a href="#sosyal-hizmet">Sosyal Hizmet</a>
-    <a href="#psikoloji">Psikoloji</a>
-    <a href="#biraz-ben">Biraz Ben</a>
-    <a href="#cizimlerim">Çizimlerim</a>
-    <a href="#iletisim">İletişim</a>
-  </nav>
-  <div class="header-araclar">
-    <button class="ikon-btn tema-btn" type="button" aria-pressed="false" aria-label="Koyu temaya geç" title="Tema değiştir">
-      <svg class="ikon-ay" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-      <svg class="ikon-gunes" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
-        <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
-        <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
-        <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>
-      </svg>
-    </button>
-    <button class="ikon-btn menu-btn" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-        <line x1="4" y1="7" x2="20" y2="7"/>
-        <line x1="4" y1="12" x2="20" y2="12"/>
-        <line x1="4" y1="17" x2="20" y2="17"/>
-      </svg>
-    </button>
-  </div>
-</header>
-
-<div class="hero" id="hakkimda">
-  <div>
-    <div class="avatar">
-      <svg width="196" height="196" viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <radialGradient id="halo" cx="50%" cy="46%" r="48%">
-            <stop offset="0%" stop-color="#fff1a8" stop-opacity="0.45"/>
-            <stop offset="65%" stop-color="#f7d1d9" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#f7d1d9" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="siluet" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#eed7df"/>
-            <stop offset="100%" stop-color="#dfc2cc"/>
-          </linearGradient>
-          <linearGradient id="yaprak" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c9dec5"/>
-            <stop offset="100%" stop-color="#9ec09c"/>
-          </linearGradient>
-          <linearGradient id="cicekPembe" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fbe0e7"/>
-            <stop offset="100%" stop-color="#efa9bc"/>
-          </linearGradient>
-        </defs>
-        <circle cx="100" cy="100" r="90" fill="url(#halo)"/>
-        <circle cx="100" cy="100" r="82" fill="none" stroke="#f0c8d3" stroke-width="1.2" stroke-dasharray="3 5"/>
-        <!-- Yaprak dalları -->
-        <g opacity="0.9">
-          <path d="M40 144 C26 118, 28 84, 46 60" fill="none" stroke="#a6c6a4" stroke-width="2" stroke-linecap="round"/>
-          <ellipse cx="29" cy="112" rx="6" ry="12" transform="rotate(-35 29 112)" fill="url(#yaprak)"/>
-          <ellipse cx="34" cy="84" rx="5.5" ry="11" transform="rotate(-18 34 84)" fill="url(#yaprak)"/>
-          <ellipse cx="47" cy="134" rx="5.5" ry="11" transform="rotate(28 47 134)" fill="url(#yaprak)"/>
-          <path d="M160 144 C174 118, 172 84, 154 60" fill="none" stroke="#a6c6a4" stroke-width="2" stroke-linecap="round"/>
-          <ellipse cx="171" cy="112" rx="6" ry="12" transform="rotate(35 171 112)" fill="url(#yaprak)"/>
-          <ellipse cx="166" cy="84" rx="5.5" ry="11" transform="rotate(18 166 84)" fill="url(#yaprak)"/>
-          <ellipse cx="153" cy="134" rx="5.5" ry="11" transform="rotate(-28 153 134)" fill="url(#yaprak)"/>
-        </g>
-        <!-- Zarif profil silueti -->
-        <circle cx="100" cy="79" r="28" fill="url(#siluet)"/>
-        <path d="M52 178 C54 142, 74 122, 100 122 C126 122, 146 142, 148 178 Z" fill="url(#siluet)"/>
-        <path d="M74 178 C77 156, 87 146, 100 146 C113 146, 123 156, 126 178" fill="none" stroke="#f7eaf0" stroke-width="1.5" opacity="0.65"/>
-        <!-- Detaylı çiçekler -->
-        <g transform="translate(154 54)">
-          <g fill="url(#cicekPembe)">
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(72)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(144)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(216)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(288)"/>
-          </g>
-          <circle r="5.5" fill="#fff1a8" stroke="#e8a0ae" stroke-width="1"/>
-        </g>
-        <g transform="translate(46 154) scale(0.95)">
-          <g fill="url(#cicekPembe)">
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(72)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(144)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(216)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(288)"/>
-          </g>
-          <circle r="5.5" fill="#fff1a8" stroke="#e8a0ae" stroke-width="1"/>
-        </g>
-        <g transform="translate(156 146) scale(0.72)">
-          <g fill="#fde3c0">
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(72)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(144)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(216)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(288)"/>
-          </g>
-          <circle r="5" fill="#f29db2"/>
-        </g>
-        <g transform="translate(46 58) scale(0.68)">
-          <g fill="#fde3c0">
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(72)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(144)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(216)"/>
-            <ellipse cx="0" cy="-10" rx="6.5" ry="10.5" transform="rotate(288)"/>
-          </g>
-          <circle r="5" fill="#f29db2"/>
-        </g>
-        <!-- Küçük yıldız parıltıları -->
-        <path d="M100 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f5dc7a"/>
-        <path d="M27 101l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#f7c6d4"/>
-        <path d="M174 96l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#f5dc7a"/>
-      </svg>
-=======
   <header>
     <div class="logo">★ Şehriban Demir</div>
     <nav id="ana-menu" aria-label="Ana menü">
@@ -513,6 +241,18 @@
       <a href="#iletisim">İletişim</a>
     </nav>
     <div class="header-araclar">
+      <button class="ikon-btn tema-btn" type="button" aria-pressed="false" aria-label="Koyu temaya geç" title="Tema değiştir">
+        <svg class="ikon-ay" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="ikon-gunes" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+          <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
+          <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+          <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>
+        </svg>
+      </button>
       <button class="ikon-btn menu-btn" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <line x1="4" y1="7" x2="20" y2="7"/>
@@ -520,7 +260,6 @@
           <line x1="4" y1="17" x2="20" y2="17"/>
         </svg>
       </button>
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
     </div>
   </header>
 
@@ -705,36 +444,32 @@
     </div>
   </section>
 
-  <!-- ÇİÇEK ÇİZİMLERİ: Resimler images klasörüne sanat-1.jpg ... sanat-7.jpg olarak konmalı -->
+  <!-- ÇİÇEK ÇİZİMLERİ: Resimler images klasöründe cizim5.jpg, cizim2.jpg, cizim3.jpg, cizim6.jpg, cizim7.jpg, cizim1.jpg adlarıyla olmalı -->
   <section id="cicekler" class="bolum-zemin-acik">
     <div class="bolum-baslik"><h2>Çiçek Çizimlerim</h2><p>Kalemle ve boya kalemleriyle yaptığım çiçekler</p></div>
     <div class="galeri">
       <figure>
-        <div class="resim-kutu"><img src="images/sanat-1.jpg" alt="Kiraz çiçeği dalı" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim5.jpg" alt="Kiraz çiçeği dalı" loading="lazy"></div>
         <figcaption>Kiraz Çiçeği Dalı</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/sanat-2.jpg" alt="Mavi çan çiçekleri" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim2.jpg" alt="Mavi çan çiçekleri" loading="lazy"></div>
         <figcaption>Mavi Çan Çiçekleri</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/sanat-3.jpg" alt="Zambak ve mavi çiçek" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim3.jpg" alt="Zambaklar" loading="lazy"></div>
         <figcaption>Zambaklar</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/sanat-4.jpg" alt="Renkli çiçek dalı" loading="lazy"></div>
-        <figcaption>Renkli Çiçek Dalı</figcaption>
-      </figure>
-      <figure>
-        <div class="resim-kutu"><img src="images/sanat-5.jpg" alt="Lotus çiçekleri" loading="lazy"></div>
-        <figcaption>Lotus Çiçekleri</figcaption>
-      </figure>
-      <figure>
-        <div class="resim-kutu"><img src="images/sanat-6.jpg" alt="Pembe zambaklar" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim6.jpg" alt="Pembe zambaklar" loading="lazy"></div>
         <figcaption>Pembe Zambaklar</figcaption>
       </figure>
       <figure>
-        <div class="resim-kutu"><img src="images/sanat-7.jpg" alt="Kırmızı örümcek zambağı" loading="lazy"></div>
+        <div class="resim-kutu"><img src="images/cizim7.jpg" alt="Lotus çiçekleri" loading="lazy"></div>
+        <figcaption>Lotus Çiçekleri</figcaption>
+      </figure>
+      <figure>
+        <div class="resim-kutu"><img src="images/cizim1.jpg" alt="Kırmızı örümcek zambağı" loading="lazy"></div>
         <figcaption>Kırmızı Örümcek Zambağı</figcaption>
       </figure>
     </div>
@@ -753,186 +488,27 @@
   <footer>© 2026 · Şehriban Demir</footer>
 </div>
 
-<<<<<<< HEAD
-<section id="egitim" class="bolum-zemin-acik">
-  <div class="bolum-baslik belir"><h2>Eğitim</h2><p>Akademik yolculuğum</p></div>
-  <div class="zaman-cizgisi">
-    <div class="zaman-oge belir">
-      <div class="kart">
-        <span>İstanbul Sabahattin Zaim Üniversitesi · Psikoloji (çift ana dal)</span>
-        <span class="rozet">2026 – · Devam ediyor</span>
-      </div>
-    </div>
-    <div class="zaman-oge belir">
-      <div class="kart">
-        <span>İstanbul Sabahattin Zaim Üniversitesi · Sosyal Hizmet</span>
-        <span class="rozet">2025 – · Devam ediyor</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="sosyal-hizmet" class="bolum-zemin-krem">
-  <div class="bolum-baslik belir"><h2>Sosyal Hizmet Hakkında</h2></div>
-  <div class="soz belir">
-    <blockquote>"Kişinin kazandığı iyilik, herkes için kazanılmadıkça güvencede değildir."</blockquote>
-    <cite>Jane Addams (Türkçe'ye uyarlanmıştır)</cite>
-  </div>
-  <div class="kart dusunce-kart belir">
-    <h3>Benim Düşüncelerim</h3>
-    <p>Gerçek destek, birini düzeltmeye çalışmak değil, onu olduğu gibi anlamaya çalışmaktır.</p>
-  </div>
-</section>
-
-<section id="psikoloji" class="bolum-zemin-acik">
-  <div class="bolum-baslik belir"><h2>Psikoloji Hakkında</h2></div>
-  <div class="soz belir">
-    <blockquote>"Kendimi olduğum gibi kabul ettiğimde değişebildiğimi fark ettim."</blockquote>
-    <cite>Carl Rogers'ın düşüncesinden esinlenilmiştir</cite>
-  </div>
-  <div class="kart dusunce-kart belir">
-    <h3>Benim Düşüncelerim</h3>
-    <p>Kendimi takdir etmenin, başkasının beni takdir etmesinden daha değerli olduğunu öğrendim.</p>
-  </div>
-</section>
-
-<section id="biraz-ben" class="bolum-zemin-krem">
-  <div class="bolum-baslik belir"><h2>Biraz Daha Ben</h2><p>Dışarıdaki hayatımdan küçük notlar</p></div>
-  <div class="kart-grid">
-    <div class="kart belir">
-      <h3>Sevdiğim Kitaplar</h3>
-      <ul>
-        <li>Beyaz Geceler</li>
-        <li>Gurur ve Önyargı</li>
-      </ul>
-    </div>
-    <div class="kart belir">
-      <h3>Sevdiğim Dizi</h3>
-      <p>Daily Dose of Sunshine</p>
-    </div>
-    <div class="kart belir">
-      <h3>Günlük Rutinim</h3>
-      <p>Şu an öğrenci olduğum için günlerim okul ve ödev yapmakla geçiyor. Bu dönem, bilgiyi adım adım öğrenmenin ve kendimi geliştirmenin değerini gösterdiği bir dönem. Boş zamanlarımda kedilerle vakit geçirmeyi çok severim.</p>
-    </div>
-    <div class="kart belir">
-      <h3>Küçük Bir Hayalim</h3>
-      <p>İleride istediğim ülkelere gidebilmek ve akademisyen olmak.</p>
-    </div>
-  </div>
-  <div class="etiketler belir">
-    <span class="etiket">🐱 Kediler</span>
-    <span class="etiket">☕ Kahve</span>
-    <span class="etiket">🎧 Müzik</span>
-    <span class="etiket">📖 Kitaplar</span>
-    <span class="etiket">🌿 Doğa</span>
-    <span class="etiket">🌸 Çiçek çizmek</span>
-    <span class="etiket">🎨 Sanat</span>
-  </div>
-</section>
-
-<section id="cizimlerim" class="bolum-zemin-acik">
-  <div class="bolum-baslik belir">
-    <h2>Çizimlerim</h2>
-    <p>Kalemle kağıda döktüklerim 🌸</p>
-  </div>
-  <div class="galeri-grid">
-    <div class="polaroid belir">
-      <img src="resimler/cizim1.jpg" alt="Kırmızı örümcek zambağı çizimi" loading="lazy">
-      <p class="polaroid-alt">Örümcek Zambağı</p>
-    </div>
-    <div class="polaroid belir">
-      <img src="resimler/cizim2.jpg" alt="Mavi çan çiçeği çizimi" loading="lazy">
-      <p class="polaroid-alt">Çan Çiçeği</p>
-    </div>
-    <div class="polaroid belir">
-      <img src="resimler/cizim3.jpg" alt="Pembe ve mavi zambak çizimi" loading="lazy">
-      <p class="polaroid-alt">İkili Zambak</p>
-    </div>
-    <div class="polaroid belir">
-      <img src="resimler/cizim4.jpg" alt="Renkli çiçek dalı çizimi" loading="lazy">
-      <p class="polaroid-alt">Renkli Dal</p>
-    </div>
-    <div class="polaroid belir">
-      <img src="resimler/cizim5.jpg" alt="Pembe kiraz çiçeği dalı çizimi" loading="lazy">
-      <p class="polaroid-alt">Kiraz Çiçeği</p>
-    </div>
-    <div class="polaroid belir">
-      <img src="resimler/cizim6.jpg" alt="Pembe zambak tomurcukları çizimi" loading="lazy">
-      <p class="polaroid-alt">Zambak & Tomurcuklar</p>
-    </div>
-    <div class="polaroid belir">
-      <img src="resimler/cizim7.jpg" alt="Mavi ve mor lotus çizimi" loading="lazy">
-      <p class="polaroid-alt">Lotus Bahçesi</p>
-    </div>
-  </div>
-</section>
-
-<section id="iletisim" class="bolum-zemin-krem iletisim">
-  <div class="bolum-baslik belir"><h2>İletişim</h2></div>
-  <p class="belir">Benimle iletişime geçmek ister misin?</p>
-  <div class="iletisim-butonlar belir">
-    <a class="btn" href="mailto:050325034@std.izu.edu.tr">E-posta Gönder</a>
-    <button class="btn btn-ikincil" type="button" id="kopyala-btn" data-eposta="050325034@std.izu.edu.tr">E-postayı Kopyala</button>
-  </div>
-  <p class="kopya-durum" id="kopya-durum" aria-live="polite"></p>
-</section>
-
-<footer>
-  © 2026 · Şehriban Demir
-</footer>
-=======
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Resim büyütme">
   <button class="lightbox-kapat" type="button" id="lightbox-kapat" aria-label="Kapat">×</button>
   <img id="lightbox-img" src="" alt="">
 </div>
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
-
-<button class="yukari-btn" id="yukari-btn" aria-label="Sayfanın başına git" title="Yukarı çık">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <polyline points="18 15 12 9 6 15"/>
-  </svg>
-</button>
 
 <script>
-<<<<<<< HEAD
-  // Açık / koyu tema geçişi (varsayılan açık)
+  // Karanlık / açık tema
+  const kapsayici = document.querySelector('.site-kapsayici');
   const temaBtn = document.querySelector('.tema-btn');
-  const temaUygula = (koyu) => {
-    document.documentElement.setAttribute('data-theme', koyu ? 'dark' : 'light');
+  temaBtn.addEventListener('click', () => {
+    const koyu = kapsayici.getAttribute('data-theme') !== 'dark';
+    kapsayici.setAttribute('data-theme', koyu ? 'dark' : 'light');
     temaBtn.setAttribute('aria-pressed', String(koyu));
     temaBtn.setAttribute('aria-label', koyu ? 'Açık temaya geç' : 'Koyu temaya geç');
-    try { localStorage.setItem('tema', koyu ? 'dark' : 'light'); } catch (e) {}
-  };
-  temaUygula(document.documentElement.getAttribute('data-theme') === 'dark');
-  temaBtn.addEventListener('click', () => {
-    temaUygula(document.documentElement.getAttribute('data-theme') !== 'dark');
   });
 
-  // Mobil menü aç/kapa
-=======
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   const menuBtn = document.querySelector('.menu-btn');
   const menu = document.getElementById('ana-menu');
   const menuDurum = (acik) => {
     menu.classList.toggle('acik', acik);
     menuBtn.setAttribute('aria-expanded', String(acik));
-<<<<<<< HEAD
-    menuBtn.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
-  };
-  menuBtn.addEventListener('click', () => menuDurum(!menu.classList.contains('acik')));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.classList.contains('acik')) menuDurum(false);
-  });
-
-  // Bölümler ekrana geldikçe kayarak belirir
-  const belirler = document.querySelectorAll('.belir');
-  const gozlemci = new IntersectionObserver((girdiler) => {
-    girdiler.forEach((g) => {
-      if (g.isIntersecting) {
-        g.target.classList.add('gorundu');
-        gozlemci.unobserve(g.target);
-      }
-=======
   };
   menuBtn.addEventListener('click', () => menuDurum(!menu.classList.contains('acik')));
   document.querySelectorAll('nav a').forEach((a) => {
@@ -940,39 +516,9 @@
       menuDurum(false);
       document.querySelectorAll('nav a').forEach((x) => x.classList.remove('aktif'));
       a.classList.add('aktif');
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
     });
   });
 
-<<<<<<< HEAD
-  // Menüde bulunulan bölüm vurgulanır
-  const linkler = document.querySelectorAll('nav a');
-  const aktifYap = (id) => {
-    linkler.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
-  };
-  linkler.forEach((a) => a.addEventListener('click', () => menuDurum(false)));
-  const bolumler = [...linkler].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const aktifGozlemci = new IntersectionObserver((girdiler) => {
-    girdiler.forEach((g) => {
-      if (g.isIntersecting) aktifYap(g.target.id);
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  bolumler.forEach((b) => aktifGozlemci.observe(b));
-  window.addEventListener('scroll', () => {
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && bolumler.length) {
-      aktifYap(bolumler[bolumler.length - 1].id);
-    }
-  }, { passive: true });
-
-  // Yukarı çık butonu
-  const yukariBtn = document.getElementById('yukari-btn');
-  window.addEventListener('scroll', () => {
-    yukariBtn.classList.toggle('gorunur', window.scrollY > 300);
-  }, { passive: true });
-  yukariBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // Tek tıkla e-posta kopyalama
-=======
   // Çiçek çizimlerini büyütme
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
@@ -993,7 +539,6 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightboxKapat(); });
 
   // E-posta kopyalama
->>>>>>> 62eefd10c45943b610353acc5f4ec9dc18188842
   const kopyalaBtn = document.getElementById('kopyala-btn');
   const kopyaDurum = document.getElementById('kopya-durum');
   let kopyaZamanlayici;
