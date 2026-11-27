@@ -20,7 +20,7 @@
     --sans: "Segoe UI", Tahoma, Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     font-family: var(--sans);
     color: var(--metin);
@@ -39,12 +39,20 @@
     box-shadow: 0 2px 14px rgba(232, 160, 174, 0.25);
   }
   header .logo { color: var(--vurgu-koyu); font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; }
   nav a {
     color: var(--metin); text-decoration: none; margin-left: 14px;
     padding: 5px 12px; border-radius: 999px; font-size: .92rem; font-weight: 600;
     transition: background .25s, color .25s;
   }
   nav a:hover, nav a.aktif { background: var(--beyaz); color: var(--vurgu-koyu); }
+  .menu-btn {
+    display: none; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border: 0; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.72); color: var(--vurgu-koyu);
+    cursor: pointer; transition: background .2s;
+  }
+  .menu-btn:hover { background: var(--beyaz); }
 
   /* Giriş */
   .hero {
@@ -104,6 +112,7 @@
   .kart:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(232, 160, 174, 0.3); }
   .kart h3 { font-family: var(--serif); color: var(--vurgu-koyu); margin-bottom: 8px; font-size: 1.18rem; }
   .kart p { flex: 1; }
+  .kart ul { list-style: none; }
 
   /* Söz kutuları */
   .soz {
@@ -140,7 +149,7 @@
   .dusunce-kart p + p { margin-top: 12px; }
 
   /* Etiketler */
-  .etiketler { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 40px; }
   .etiket {
     background: var(--gradyan); color: var(--metin); padding: 9px 20px;
     border-radius: 999px; font-weight: 600; font-size: .95rem;
@@ -164,8 +173,16 @@
     .belir { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
   }
+  @media (max-width: 680px) {
+    .menu-btn { display: inline-flex; }
+    nav {
+      display: none; width: 100%; flex-direction: column; align-items: stretch;
+      gap: 6px; padding-top: 10px;
+    }
+    nav.acik { display: flex; }
+    nav a { margin-left: 0; padding: 8px 14px; font-size: .95rem; }
+  }
   @media (max-width: 600px) {
-    nav a { margin-left: 6px; font-size: .85rem; padding: 4px 8px; }
     .hero { padding: 60px 5%; gap: 40px; }
     .avatar { width: 190px; height: 190px; }
     section { padding: 64px 5%; }
@@ -177,11 +194,18 @@
 
 <header>
   <div class="logo">★ Şehriban Demir</div>
-  <nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <line x1="4" y1="17" x2="20" y2="17"/>
+    </svg>
+  </button>
+  <nav id="ana-menu" aria-label="Ana menü">
     <a href="#hakkimda">Hakkımda</a>
+    <a href="#egitim">Eğitim</a>
     <a href="#sosyal-hizmet">Sosyal Hizmet</a>
     <a href="#psikoloji">Psikoloji</a>
-    <a href="#egitim">Eğitim</a>
     <a href="#biraz-ben">Biraz Ben</a>
     <a href="#iletisim">İletişim</a>
   </nav>
@@ -261,7 +285,7 @@
   <div class="kart-grid">
     <div class="kart belir">
       <h3>Sevdiğim Kitaplar</h3>
-      <ul style="list-style: none;">
+      <ul>
         <li>Beyaz Geceler</li>
         <li>Gurur ve Önyargı</li>
       </ul>
@@ -279,7 +303,7 @@
       <p>İleride istediğim ülkelere gidebilmek ve akademisyen olmak.</p>
     </div>
   </div>
-  <div class="etiketler belir" style="margin-top: 40px;">
+  <div class="etiketler belir">
     <span class="etiket">🐱 Kediler</span>
     <span class="etiket">☕ Kahve</span>
     <span class="etiket">🎧 Müzik</span>
@@ -290,10 +314,10 @@
   </div>
 </section>
 
-<section id="iletisim" class="bolum-zemin-krem iletisim">
+<section id="iletisim" class="bolum-zemin-acik iletisim">
   <div class="bolum-baslik belir"><h2>İletişim</h2></div>
   <p class="belir">Benimle iletişime geçmek ister misin?</p>
-  <a class="btn belir" href="mailto:050325034@std.izu.edu.tr" style="align-self:center;">E-posta Gönder</a>
+  <a class="btn belir" href="mailto:050325034@std.izu.edu.tr">E-posta Gönder</a>
 </section>
 
 <footer>
@@ -301,6 +325,19 @@
 </footer>
 
 <script>
+  // Mobil menü aç/kapa
+  const menuBtn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('ana-menu');
+  const menuDurum = (acik) => {
+    menu.classList.toggle('acik', acik);
+    menuBtn.setAttribute('aria-expanded', String(acik));
+    menuBtn.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
+  };
+  menuBtn.addEventListener('click', () => menuDurum(!menu.classList.contains('acik')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('acik')) menuDurum(false);
+  });
+
   // Bölümler ekrana geldikçe kayarak belirir
   const belirler = document.querySelectorAll('.belir');
   const gozlemci = new IntersectionObserver((girdiler) => {
@@ -315,15 +352,22 @@
 
   // Menüde bulunulan bölüm vurgulanır
   const linkler = document.querySelectorAll('nav a');
+  const aktifYap = (id) => {
+    linkler.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
+  };
+  linkler.forEach((a) => a.addEventListener('click', () => menuDurum(false)));
   const bolumler = [...linkler].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const aktifGozlemci = new IntersectionObserver((girdiler) => {
     girdiler.forEach((g) => {
-      if (g.isIntersecting) {
-        linkler.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + g.target.id));
-      }
+      if (g.isIntersecting) aktifYap(g.target.id);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   bolumler.forEach((b) => aktifGozlemci.observe(b));
+  window.addEventListener('scroll', () => {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && bolumler.length) {
+      aktifYap(bolumler[bolumler.length - 1].id);
+    }
+  }, { passive: true });
 </script>
 
 </body>
