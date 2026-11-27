@@ -200,6 +200,18 @@
   /* İletişim */
   .iletisim { text-align: center; }
   .iletisim p { margin-bottom: 20px; font-size: 1.05rem; }
+  .iletisim-butonlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .iletisim-butonlar .btn { margin-top: 0; align-self: center; }
+  .btn-ikincil {
+    font-family: inherit; font-size: 1rem; cursor: pointer;
+    background: var(--beyaz); color: var(--vurgu-koyu);
+    border: 2px solid var(--vurgu);
+  }
+  .btn-ikincil:hover { background: var(--zemin); }
+  .iletisim .kopya-durum {
+    margin: 14px 0 0; min-height: 1.4em;
+    font-size: .9rem; font-weight: 600; color: var(--vurgu-koyu);
+  }
 
   footer {
     text-align: center; padding: 24px; color: var(--metin);
@@ -454,7 +466,11 @@
 <section id="iletisim" class="bolum-zemin-acik iletisim">
   <div class="bolum-baslik belir"><h2>İletişim</h2></div>
   <p class="belir">Benimle iletişime geçmek ister misin?</p>
-  <a class="btn belir" href="mailto:050325034@std.izu.edu.tr">E-posta Gönder</a>
+  <div class="iletisim-butonlar belir">
+    <a class="btn" href="mailto:050325034@std.izu.edu.tr">E-posta Gönder</a>
+    <button class="btn btn-ikincil" type="button" id="kopyala-btn" data-eposta="050325034@std.izu.edu.tr">E-postayı Kopyala</button>
+  </div>
+  <p class="kopya-durum" id="kopya-durum" aria-live="polite"></p>
 </section>
 
 <footer>
@@ -518,6 +534,33 @@
       aktifYap(bolumler[bolumler.length - 1].id);
     }
   }, { passive: true });
+
+  // Tek tıkla e-posta kopyalama
+  const kopyalaBtn = document.getElementById('kopyala-btn');
+  const kopyaDurum = document.getElementById('kopya-durum');
+  let kopyaZamanlayici;
+  kopyalaBtn.addEventListener('click', async () => {
+    const eposta = kopyalaBtn.dataset.eposta;
+    try {
+      await navigator.clipboard.writeText(eposta);
+    } catch (e) {
+      const alan = document.createElement('textarea');
+      alan.value = eposta;
+      alan.style.position = 'fixed';
+      alan.style.opacity = '0';
+      document.body.appendChild(alan);
+      alan.select();
+      document.execCommand('copy');
+      alan.remove();
+    }
+    kopyalaBtn.textContent = 'Kopyalandı ✓';
+    kopyaDurum.textContent = eposta + ' panoya kopyalandı.';
+    clearTimeout(kopyaZamanlayici);
+    kopyaZamanlayici = setTimeout(() => {
+      kopyalaBtn.textContent = 'E-postayı Kopyala';
+      kopyaDurum.textContent = '';
+    }, 2500);
+  });
 </script>
 
 </body>
