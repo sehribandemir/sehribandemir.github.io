@@ -21,6 +21,7 @@
     --hero-isik-1: #fff1a8;
     --hero-isik-2: #f7d1d9;
     --avatar-ic: #ffffff;
+    --kontrol-arka: rgba(255, 255, 255, 0.75);
     --golge-renk: rgba(232, 160, 174, 0.28);
     --serif: Georgia, "Times New Roman", serif;
     --sans: "Segoe UI", Tahoma, Arial, sans-serif;
@@ -30,6 +31,23 @@
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     min-height: 100%;
+    transition: background .25s, color .25s;
+  }
+  .site-kapsayici[data-theme="dark"] {
+    --gradyan: linear-gradient(90deg, #4f313c 0%, #4e3f2c 50%, #4f4725 100%);
+    --gradyan-dikey: linear-gradient(160deg, #e8a0ae 0%, #e8cf7a 100%);
+    --vurgu: #e8a0ae;
+    --vurgu-koyu: #f4bcc7;
+    --metin: #f5eaef;
+    --metin-acik: #cbb8c0;
+    --beyaz: #1a1417;
+    --zemin: #21191d;
+    --zemin-krem: linear-gradient(180deg, #21191d 0%, #281f22 100%);
+    --hero-isik-1: rgba(90, 80, 39, 0.45);
+    --hero-isik-2: rgba(90, 56, 68, 0.55);
+    --avatar-ic: #281f24;
+    --kontrol-arka: rgba(26, 20, 23, 0.55);
+    --golge-renk: rgba(0, 0, 0, 0.42);
   }
 
   header {
@@ -41,6 +59,7 @@
     box-shadow: 0 2px 14px var(--golge-renk);
   }
   header .logo { color: var(--vurgu-koyu); font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
+  .header-araclar { display: flex; align-items: center; gap: 10px; }
   nav { display: flex; flex-wrap: wrap; align-items: center; }
   nav a {
     color: var(--metin); text-decoration: none; margin-left: 10px;
@@ -51,11 +70,14 @@
   .ikon-btn {
     display: inline-flex; align-items: center; justify-content: center;
     width: 38px; height: 38px; border: 0; border-radius: 10px;
-    background: rgba(255, 255, 255, 0.75); color: var(--vurgu-koyu);
+    background: var(--kontrol-arka); color: var(--vurgu-koyu);
     cursor: pointer; transition: background .2s, transform .2s;
   }
   .ikon-btn:hover { background: var(--beyaz); transform: translateY(-1px); }
   .menu-btn { display: none; }
+  .tema-btn .ikon-gunes { display: none; }
+  .site-kapsayici[data-theme="dark"] .tema-btn .ikon-ay { display: none; }
+  .site-kapsayici[data-theme="dark"] .tema-btn .ikon-gunes { display: block; }
 
   .hero {
     display: flex; align-items: center; justify-content: center;
@@ -205,7 +227,7 @@
 </style>
 </head>
 <body>
-<div class="site-kapsayici">
+<div class="site-kapsayici" data-theme="light">
 
   <header>
     <div class="logo">★ Şehriban Demir</div>
@@ -219,6 +241,18 @@
       <a href="#iletisim">İletişim</a>
     </nav>
     <div class="header-araclar">
+      <button class="ikon-btn tema-btn" type="button" aria-pressed="false" aria-label="Koyu temaya geç" title="Tema değiştir">
+        <svg class="ikon-ay" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="ikon-gunes" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+          <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
+          <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+          <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>
+        </svg>
+      </button>
       <button class="ikon-btn menu-btn" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <line x1="4" y1="7" x2="20" y2="7"/>
@@ -464,6 +498,16 @@
 </div>
 
 <script>
+  // Karanlık / açık tema
+  const kapsayici = document.querySelector('.site-kapsayici');
+  const temaBtn = document.querySelector('.tema-btn');
+  temaBtn.addEventListener('click', () => {
+    const koyu = kapsayici.getAttribute('data-theme') !== 'dark';
+    kapsayici.setAttribute('data-theme', koyu ? 'dark' : 'light');
+    temaBtn.setAttribute('aria-pressed', String(koyu));
+    temaBtn.setAttribute('aria-label', koyu ? 'Açık temaya geç' : 'Koyu temaya geç');
+  });
+
   const menuBtn = document.querySelector('.menu-btn');
   const menu = document.getElementById('ana-menu');
   const menuDurum = (acik) => {
