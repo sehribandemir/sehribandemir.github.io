@@ -465,6 +465,92 @@
   .eposta-satir .iletisim-butonlar { gap: 8px; }
   .eposta-satir .btn { padding: 8px 16px; font-size: .86rem; }
 
+  /* Okuma & İzleme Notları (Mini Blog) */
+  .notlar-altbaslik {
+    text-align: center; margin: 48px 0 24px;
+  }
+  .notlar-altbaslik h3 {
+    font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: var(--metin);
+  }
+  .notlar-altbaslik p {
+    color: var(--metin-acik); font-size: .94rem; margin-top: 4px;
+  }
+  .notlar-grid {
+    display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+  .not-kart {
+    background: var(--kart-arka); border: 1px solid var(--kart-kenar);
+    border-radius: 20px; padding: 22px 24px;
+    box-shadow: 0 8px 22px var(--golge-renk);
+    display: flex; flex-direction: column; gap: 10px;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .not-kart:hover {
+    transform: translateY(-4px); box-shadow: 0 14px 30px var(--golge-hover);
+    border-color: var(--vurgu);
+  }
+  .not-tur {
+    align-self: flex-start;
+    font-size: .76rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px;
+    background: var(--gradyan); color: var(--metin);
+  }
+  .not-kart h4 {
+    font-family: var(--serif); font-size: 1.28rem; font-weight: 700; color: var(--vurgu-koyu);
+  }
+  .not-ozet {
+    font-size: .92rem; color: var(--metin-acik); flex: 1;
+  }
+  .not-oku-btn {
+    align-self: flex-start; margin-top: 4px;
+    padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: .86rem; font-weight: 700;
+    background: var(--beyaz); color: var(--vurgu-koyu);
+    border: 1.5px solid var(--vurgu);
+    transition: background .2s, transform .2s;
+  }
+  .not-oku-btn:hover { background: var(--gradyan); color: var(--metin); transform: translateY(-1px); }
+
+  /* Not Açılır Penceresi (Modal) */
+  .not-modal {
+    position: fixed; inset: 0; z-index: 110; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(24, 16, 20, 0.72);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .not-modal.acik { display: flex; }
+  .not-modal-kutu {
+    position: relative; max-width: 540px; width: 100%;
+    background: var(--zemin); color: var(--metin);
+    border: 1px solid var(--kart-kenar); border-radius: 24px;
+    padding: 32px 30px 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    animation: modalBelir .25s ease;
+  }
+  @keyframes modalBelir {
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .not-modal-kapat {
+    position: absolute; top: 14px; right: 16px;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--kart-kenar); background: var(--kontrol-arka);
+    color: var(--vurgu-koyu); font-size: 1.4rem; line-height: 1;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .not-modal-kapat:hover { background: var(--gradyan); }
+  .not-modal-kutu h3 {
+    font-family: var(--serif); font-size: 1.7rem; color: var(--vurgu-koyu);
+    margin: 10px 0 12px;
+  }
+  .not-modal-kutu p {
+    font-size: .98rem; line-height: 1.75; color: var(--metin);
+  }
+  .not-modal-etiket {
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--kart-kenar);
+    font-size: .85rem; font-weight: 600; color: var(--metin-acik);
+  }
+
   @media (max-width: 720px) {
     .menu-btn { display: inline-flex; }
     nav {
@@ -484,7 +570,7 @@
   /* PDF / Yazdırma CV Görünümü */
   @media print {
     * { box-shadow: none !important; text-shadow: none !important; }
-    .ilerleme-cubugu, header, .yukari-btn, .lightbox, .hero-butonlar,
+    .ilerleme-cubugu, header, .yukari-btn, .lightbox, .not-modal, .not-oku-btn, .hero-butonlar,
     #cizimler, .iletisim-butonlar, .kopya-durum, .skip-link { display: none !important; }
     body, .site-kapsayici { background: #fff !important; color: #222 !important; font-size: 10.5pt; line-height: 1.45; }
     .hero { padding: 12px 0 18px !important; gap: 20px !important; background: #fff !important; border-bottom: 2px solid #e8a0ae; }
@@ -776,6 +862,37 @@
         <span class="etiket">🌸 Çiçek çizmek</span>
         <span class="etiket">🎨 Sanat</span>
       </div>
+
+      <div class="notlar-altbaslik reveal">
+        <h3>Okuma &amp; İzleme Notlarım</h3>
+        <p>Sevdiğim eserlere psikoloji ve sosyal hizmet penceresinden kısa bakışlar</p>
+      </div>
+      <div class="notlar-grid">
+        <article class="not-kart reveal">
+          <span class="not-tur">Kitap</span>
+          <h4>Beyaz Geceler</h4>
+          <p class="not-ozet">Yalnızlık, hayal dünyası ve bir başkası tarafından görülme ihtiyacına dair kısa notum.</p>
+          <button class="not-oku-btn" type="button" data-not="beyaz-geceler">Notumu Oku →</button>
+        </article>
+        <article class="not-kart reveal">
+          <span class="not-tur">Dizi</span>
+          <h4>Daily Dose of Sunshine</h4>
+          <p class="not-ozet">Ruh sağlığına damgalamadan uzak, empati ve şefkatle yaklaşmanın iyileştirici gücü üzerine.</p>
+          <button class="not-oku-btn" type="button" data-not="daily-dose">Notumu Oku →</button>
+        </article>
+        <article class="not-kart reveal">
+          <span class="not-tur">Dizi</span>
+          <h4>Summer Strike</h4>
+          <p class="not-ozet">Tükenmişlikten uzaklaşıp yavaşlamanın ve sade bağlar kurmanın ruhsal iyi oluşa etkisi.</p>
+          <button class="not-oku-btn" type="button" data-not="summer-strike">Notumu Oku →</button>
+        </article>
+        <article class="not-kart reveal">
+          <span class="not-tur">Kitap &amp; Film</span>
+          <h4>Gurur ve Önyargı</h4>
+          <p class="not-ozet">İlk izlenimler, önyargılar ve insanın kendini tanıdıkça ilişkilerinin nasıl dönüştüğü hakkında.</p>
+          <button class="not-oku-btn" type="button" data-not="gurur-onyargi">Notumu Oku →</button>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -877,6 +994,16 @@
   <div class="lightbox-alt">
     <span id="lightbox-baslik"></span>
     <span class="lightbox-sayac" id="lightbox-sayac"></span>
+  </div>
+</div>
+
+<div class="not-modal" id="not-modal" role="dialog" aria-modal="true" aria-labelledby="not-modal-baslik">
+  <div class="not-modal-kutu">
+    <button class="not-modal-kapat" type="button" id="not-modal-kapat" aria-label="Notu kapat">×</button>
+    <span class="not-tur" id="not-modal-tur"></span>
+    <h3 id="not-modal-baslik"></h3>
+    <p id="not-modal-metin"></p>
+    <div class="not-modal-etiket" id="not-modal-etiket"></div>
   </div>
 </div>
 
@@ -1031,6 +1158,62 @@
         kopyaDurum.textContent = '';
       }, 2500);
     });
+  });
+
+  // Okuma & İzleme Notları Modalı
+  const notVerileri = {
+    'beyaz-geceler': {
+      tur: 'Kitap Notu · Dostoyevski',
+      baslik: 'Beyaz Geceler',
+      metin: 'Hayal dünyasına sığınan bir anlatıcının dört gecelik karşılaşması, insanın anlaşılmaya ve bir başkası tarafından gerçekten duyulmaya duyduğu derin ihtiyacı gösteriyor. Psikolojik açıdan yalnızlığın yalnızca fiziksel değil, duygusal bir bağ eksikliği olduğunu çok zarif bir dille hissettiriyor.',
+      etiket: 'Tema: Yalnızlık, empati ve bağ kurma ihtiyacı'
+    },
+    'daily-dose': {
+      tur: 'Dizi Notu · Ruh Sağlığı',
+      baslik: 'Daily Dose of Sunshine',
+      metin: 'Psikiyatri servisinde geçen bu hikaye, ruhsal zorlukların herkesin hayatının bir döneminde kapısını çalabileceğini yargılamadan anlatıyor. Bir sosyal çalışmacı ve psikolog adayı olarak bana, hastayı sadece tanısıyla değil tüm yaşam öyküsüyle görmenin iyileştirici gücünü hatırlattı.',
+      etiket: 'Tema: Damgalama karşıtlığı, şefkat ve psikolojik dayanıklılık'
+    },
+    'summer-strike': {
+      tur: 'Dizi Notu · İyi Oluş',
+      baslik: 'Summer Strike',
+      metin: 'Büyük şehrin temposundan ve tükenmişlikten uzaklaşıp küçük bir sahil kasabasında nefes alan karakterler, durmanın ve kendini dinlemenin değerini hatırlatıyor. Çevresel koşulların ve sade, güvenli sosyal ilişkilerin ruhsal iyileşmedeki rolünü çok sıcak bir biçimde işliyor.',
+      etiket: 'Tema: Tükenmişlik, yavaşlama ve güvenli ilişkiler'
+    },
+    'gurur-onyargi': {
+      tur: 'Kitap & Film Notu · Jane Austen',
+      baslik: 'Gurur ve Önyargı / Aşk ve Gurur',
+      metin: 'İlk izlenimlerin ve toplumsal kalıpların insan ilişkilerini nasıl şekillendirdiğini, buna karşın özeleştiri yapabildiğimizde önyargıların nasıl çözüldüğünü anlatıyor. Empatinin gelişebilmesi için insanın önce kendi gururunu ve savunmalarını fark etmesi gerektiğini gösteriyor.',
+      etiket: 'Tema: Önyargı, özeleştiri ve sağlıklı iletişim'
+    }
+  };
+
+  const notModal = document.getElementById('not-modal');
+  const notModalTur = document.getElementById('not-modal-tur');
+  const notModalBaslik = document.getElementById('not-modal-baslik');
+  const notModalMetin = document.getElementById('not-modal-metin');
+  const notModalEtiket = document.getElementById('not-modal-etiket');
+  const notModalKapatBtn = document.getElementById('not-modal-kapat');
+
+  const notKapat = () => notModal.classList.remove('acik');
+
+  document.querySelectorAll('.not-oku-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const veri = notVerileri[btn.dataset.not];
+      if (!veri) return;
+      notModalTur.textContent = veri.tur;
+      notModalBaslik.textContent = veri.baslik;
+      notModalMetin.textContent = veri.metin;
+      notModalEtiket.textContent = veri.etiket;
+      notModal.classList.add('acik');
+      notModalKapatBtn.focus();
+    });
+  });
+
+  notModalKapatBtn.addEventListener('click', notKapat);
+  notModal.addEventListener('click', (e) => { if (e.target === notModal) notKapat(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && notModal.classList.contains('acik')) notKapat();
   });
 </script>
 </body>
