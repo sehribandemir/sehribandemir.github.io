@@ -373,9 +373,30 @@
     pointer-events: none;
   }
   .galeri figure:hover .resim-kutu::after { opacity: 1; transform: translateY(0); }
+  .pin-btn {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.88); color: var(--vurgu-koyu);
+    font-size: 1rem; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    opacity: 0; transform: scale(.9);
+    transition: opacity .2s ease, transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .galeri figure:hover .pin-btn, .pin-btn.begenildi {
+    opacity: 1; transform: scale(1);
+  }
+  .pin-btn.begenildi {
+    background: var(--vurgu-koyu); color: #fff; border-color: var(--vurgu-koyu);
+  }
   .galeri figcaption {
     margin-top: 12px; text-align: center;
     font-family: var(--serif); font-size: 1.12rem; color: var(--metin); font-weight: 700;
+  }
+  .galeri-alt-etiket {
+    display: block; margin-top: 2px; text-align: center;
+    font-size: .76rem; font-weight: 600; color: var(--metin-acik);
   }
 
   /* Büyütme penceresi */
@@ -1247,11 +1268,37 @@
     lightbox.classList.add('acik');
   };
 
-  galeriKartlari.forEach((figur) => {
-    figur.querySelector('.resim-kutu').addEventListener('click', () => {
+  galeriKartlari.forEach((figur, idx) => {
+    const kutu = figur.querySelector('.resim-kutu');
+    const pinBtn = document.createElement('button');
+    pinBtn.type = 'button';
+    pinBtn.className = 'pin-btn';
+    pinBtn.setAttribute('aria-label', 'Çizimi beğen');
+    pinBtn.textContent = '♡';
+    const anahtar = 'sd-pin-' + idx;
+    try {
+      if (localStorage.getItem(anahtar) === '1') {
+        pinBtn.classList.add('begenildi');
+        pinBtn.textContent = '♥';
+      }
+    } catch (e) {}
+    pinBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const aktif = pinBtn.classList.toggle('begenildi');
+      pinBtn.textContent = aktif ? '♥' : '♡';
+      try { localStorage.setItem(anahtar, aktif ? '1' : '0'); } catch (err) {}
+    });
+    kutu.appendChild(pinBtn);
+
+    const altEtiket = document.createElement('span');
+    altEtiket.className = 'galeri-alt-etiket';
+    altEtiket.textContent = figur.dataset.kategori === 'cicekler' ? '🌸 Çiçekler' : '🏡 Evler & Doğa';
+    figur.appendChild(altEtiket);
+
+    kutu.addEventListener('click', () => {
       const liste = gorunurKartlar();
-      const idx = liste.indexOf(figur);
-      lightboxGoster(idx >= 0 ? idx : 0);
+      const i = liste.indexOf(figur);
+      lightboxGoster(i >= 0 ? i : 0);
     });
   });
 
@@ -1387,31 +1434,81 @@
       { soz: 'Dinlenmek pes etmek değil, yola daha güçlü devam etmek için nefes almaktır.', kaynak: 'Kendine Şefkat Notu' },
       { soz: 'Bugün sadece küçük bir adım atabilmiş olman bile hiç adım atmamanla aynı şey değildir; kendine nazik ol.', kaynak: 'Psikolojik İyi Oluş' },
       { soz: 'En güçlü ağaçlar bile kışın yapraklarını döker ve baharı bekler. Sen de durup dinlenebilirsin.', kaynak: 'Doğa Metaforu' },
-      { soz: 'Her şeyi tek bir günde çözmek zorunda değilsin; sadece bugünü taşıman yeterli.', kaynak: 'Günün Hatırlatması' }
+      { soz: 'Her şeyi tek bir günde çözmek zorunda değilsin; sadece bugünü taşıman yeterli.', kaynak: 'Günün Hatırlatması' },
+      { soz: 'Yorulmak, uzun süredir çabaladığının ve emek verdiğinin kanıtıdır. Kendine biraz mola hakkı tanı.', kaynak: 'Öz Şefkat' },
+      { soz: 'Bazen en verimli iş, hiçbir şey yapmadan zihnini ve kalbini dinlendirmektir.', kaynak: 'Zihinsel Dinlenme' },
+      { soz: 'Güneş her akşam batar ki ertesi sabah yeniden doğacak gücü bulsun; sen de dinlenmekten çekinme.', kaynak: 'Doğa Döngüsü' },
+      { soz: 'Omuzlarındaki yükü bir süreliğine yere bırakmak seni zayıf değil, bilinçli kılar.', kaynak: 'Psikoloji Notu' },
+      { soz: 'Kendi pilin dolmadan başkalarına ışık olamazsın; önce kendine iyi bak.', kaynak: 'Sosyal Hizmet Dengesi' },
+      { soz: 'Bugün sadece nefes alabilmiş olman bile yeterince değerli bir başarıdır.', kaynak: 'Şefkatli Bakış' },
+      { soz: 'Zor bir haftanın ardından sessiz bir fincan kahve ve kendine ayrılmış on dakika bile çok şeyi değiştirir.', kaynak: 'Küçük Mutluluklar' },
+      { soz: 'Başkalarına gösterdiğin anlayış ve sabrın en azından yarısını bugün kendine de göster.', kaynak: 'İçsel Denge' },
+      { soz: 'Yavaşlamak durmak değildir; yönünü kaybetmeden nefeslenmektir.', kaynak: 'Yolculuk Notu' },
+      { soz: 'Kendini suçlamak yerine kendine sarılmayı seçtiğin an, yorgunluğun yerini huzura bırakmaya başlar.', kaynak: 'İyileşme Notu' }
     ],
     umutsuz: [
       { soz: 'Karanlık ne kadar yoğun olursa olsun, bir kibrit ışığı bile yolu göstermeye yeter.', kaynak: 'Umut Üzerine' },
       { soz: 'Bazen bittiğini sandığın yer, aslında seni daha güzel bir şeye hazırlayan bir virajdır.', kaynak: 'Yeni Bakış Açısı' },
       { soz: 'Henüz görmediğin güzel günler, şu an yaşadığın zorluklardan çok daha fazla.', kaynak: 'Umut Notu' },
-      { soz: 'İnsan yalnızca umut ettiği sürece değil, düştükten sonra yeniden ayağa kalkmaya niyetlendiğinde büyür.', kaynak: 'Dayanıklılık' }
+      { soz: 'İnsan yalnızca umut ettiği sürece değil, düştükten sonra yeniden ayağa kalkmaya niyetlendiğinde büyür.', kaynak: 'Dayanıklılık' },
+      { soz: 'En karanlık gece bile şafağın sökmesine engel olamaz; sabret, sabah yakındır.', kaynak: 'Sabır ve Umut' },
+      { soz: 'Tohum toprağın altında karanlıkta kalmadan filizlenemez; şu anki bekleyişin de bir anlamı var.', kaynak: 'Gelişim Metaforu' },
+      { soz: 'Hayatın sürprizleri, planlarımızın bittiği yerde sessizce filizlenmeye başlar.', kaynak: 'Yaşam Notu' },
+      { soz: 'Bugün kapandığını düşündüğün kapı, belki de seni çok daha doğru bir yola yönlendiriyordur.', kaynak: 'İyimserlik' },
+      { soz: 'Hiçbir kış sonsuza dek sürmedi, hiçbir bulut da güneşi tamamen yok edemedi.', kaynak: 'Doğa Yasası' },
+      { soz: 'Kendi hikayenin henüz sadece birkaç sayfasını okudun; en güzel bölümler hala yazılmayı bekliyor.', kaynak: 'Hayat Kitabı' },
+      { soz: 'Küçük bir umut kırıntısı bile kalbinde büyük bir baharı başlatmaya yeter.', kaynak: 'İçsel Güç' },
+      { soz: 'Zor günler seni kırmak için değil, ne kadar güçlü olduğunu sana göstermek için karşına çıkar.', kaynak: 'Psikolojik Sağlamlık' },
+      { soz: 'Yarınların bugünden daha güzel olmayacağını kimse söyleyemez; kalbini güzel ihtimallere açık tut.', kaynak: 'Umut Işığı' },
+      { soz: 'En güzel çiçekler bile bazen en sert rüzgarlardan sonra açar.', kaynak: 'Direniş ve Güzellik' }
     ],
     kaygili: [
       { soz: 'Zihnindeki tüm senaryoların gerçekleşmek zorunda olmadığını hatırla; şu an buradasın ve güvendesin.', kaynak: 'Anda Kalmak' },
       { soz: 'Kontrol edemediğin yarını bugünün omuzlarına yükleme; her şey sırası geldiğinde çözülecek.', kaynak: 'Farkındalık Notu' },
       { soz: 'Derin bir nefes al; fırtınalar sonsuza dek sürmez, gökyüzü mutlaka yeniden açılır.', kaynak: 'Sakinlik Hatırlatması' },
-      { soz: 'Kaygı bize geleceği tahmin etmeye çalışırken bugünü unutturur. Şimdiye dönmek en büyük güçtür.', kaynak: 'Psikoloji Notu' }
+      { soz: 'Kaygı bize geleceği tahmin etmeye çalışırken bugünü unutturur. Şimdiye dönmek en büyük güçtür.', kaynak: 'Psikoloji Notu' },
+      { soz: 'Düşüncelerin gerçekler değildir; zihninden geçen bulutlar gibi onları sadece izleyip geçmelerine izin ver.', kaynak: 'Mindfulness' },
+      { soz: 'Bugüne kadar atlattığın tüm zorlukları düşün; sandığından çok daha dayanıklısın.', kaynak: 'Öz Güven Notu' },
+      { soz: 'Endişelenmek yarının sorununu çözmez, sadece bugünün huzurunu çalar.', kaynak: 'Yaşam Bilgeliği' },
+      { soz: 'Adım adım ilerlediğinde, uzaktan dağ gibi görünen her sorun aşılabilir hale gelir.', kaynak: 'Çözüm Odaklılık' },
+      { soz: 'Her sorunun cevabını şu an bilmek zorunda değilsin; zamanı geldiğinde yol zaten aydınlanır.', kaynak: 'Teslimiyet ve Güven' },
+      { soz: 'Kalbin hızlandığında ellerini kalbine koy ve kendine şunu söyle: Şu an güvendeyim.', kaynak: 'Sakinleşme Tekniği' },
+      { soz: 'Hata yapmaktan korkma; en büyük öğrenmeler denemekten çekinmediğimiz anlarda doğar.', kaynak: 'Öğrenme Psikolojisi' },
+      { soz: 'Zihnindeki gürültüyü kısmak için beş duyuna odaklan; gördüğün, duyduğun ve hissettiğin anı fark et.', kaynak: 'Topraklanma' },
+      { soz: 'Mükemmel olmak zorunda değilsin; elinden gelenin en iyisini yapman her zaman yeterlidir.', kaynak: 'Kabul Notu' },
+      { soz: 'Sakin bir zihin, en karmaşık düğümleri bile kolaylıkla çözer; önce nefesine dön.', kaynak: 'İçsel Huzur' }
     ],
     mutlu: [
       { soz: 'Mutluluk büyük mucizelerde değil, fark etmeyi bildiğimiz küçük anların içinde saklıdır.', kaynak: 'Şükür ve Farkındalık' },
       { soz: 'İçindeki ışığı koruduğun sürece dokunduğun her hayat biraz daha aydınlanır.', kaynak: 'Sosyal Hizmet Ruhu' },
       { soz: 'Bu güzel hissi kalbinde sakla; zor günlerde sana güç verecek en değerli hazine budur.', kaynak: 'İyi Oluş Notu' },
-      { soz: 'Kendinle barışık olduğunda dünyaya da sevgiyle bakarsın.', kaynak: 'Carl Rogers Esintisi' }
+      { soz: 'Kendinle barışık olduğunda dünyaya da sevgiyle bakarsın.', kaynak: 'Carl Rogers Esintisi' },
+      { soz: 'Gülümsemen bir başkasının hiç beklemediği bir anda gününü güzelleştirebilir.', kaynak: 'İyiliğin Yayılması' },
+      { soz: 'Kalbini besleyen insanlarla ve anlarla çevrili olduğun için minnettarlık duymak huzuru çoğaltır.', kaynak: 'Pozitif Psikoloji' },
+      { soz: 'Sevdiğin bir şarkı, sıcak bir çay ve huzurlu bir an; hayatın en sade ama en gerçek hediyeleridir.', kaynak: 'Günün Keyfi' },
+      { soz: 'Kendi emeğini ve geldiğin noktayı takdir ettiğinde mutluluğun kalıcı hale gelir.', kaynak: 'Öz Değer' },
+      { soz: 'Neşeni paylaşmaktan çekinme; paylaşılan her sevinç iki katına çıkar.', kaynak: 'İnsan Bağları' },
+      { soz: 'Bugün hissettiğin bu hafiflik, ruhunun ne kadar güzel şeylere açık olduğunun göstergesidir.', kaynak: 'İçsel Işık' },
+      { soz: 'Kendine iyi davranan insan, çevresine de şifa ve sıcaklık yayar.', kaynak: 'Empati ve Sevgi' },
+      { soz: 'Hayatı güzelleştiren şey sahip olduklarımızdan çok, onları nasıl sevgiyle gördüğümüzdür.', kaynak: 'Bakış Açısı' },
+      { soz: 'Anın tadını çıkar; çünkü bugünün güzel hatıraları yarının en tatlı tebessümleri olacak.', kaynak: 'Anı Biriktirmek' },
+      { soz: 'Kalbini sevgiye ve öğrenmeye açık tuttuğun sürece hayat sana hep yeni güzellikler sunar.', kaynak: 'Yaşam Sevinci' }
     ],
     baslangic: [
       { soz: 'Her büyük yolculuk, tereddüt etsen de attığın o ilk küçük adımla başlar.', kaynak: 'Cesaret Notu' },
       { soz: 'Başlamak için mükemmel olmayı bekleme; başladıkça öğrenir, öğrendikçe güçlenirsin.', kaynak: 'Gelişim Zihniyeti' },
       { soz: 'Bugün, hayallerine biraz daha yaklaşmak için önüne açılmış tertemiz bir sayfa.', kaynak: 'Yeni Gün' },
-      { soz: 'Kendi potansiyeline inandığında, karşına çıkan engeller sadece basamağa dönüşür.', kaynak: 'Motivasyon Notu' }
+      { soz: 'Kendi potansiyeline inandığında, karşına çıkan engeller sadece basamağa dönüşür.', kaynak: 'Motivasyon Notu' },
+      { soz: 'Dün ne kadar zorlanmış olursan ol, bugün her şeye sıfırdan ve daha bilge bir şekilde başlayabilirsin.', kaynak: 'Yeni Sayfa' },
+      { soz: 'Küçük ama istikrarlı adımlar, zamanla hayal bile edemediğin büyük değişimler yaratır.', kaynak: 'İstikrar Gücü' },
+      { soz: 'Korkularının seni durdurmasına izin verme; cesaret korkmamak değil, korkuya rağmen yürümektir.', kaynak: 'Cesaret Üzerine' },
+      { soz: 'Hedefine giden yolda en önemli şey hız değil, yönünün kalbine doğru olmasıdır.', kaynak: 'Amaç ve Anlam' },
+      { soz: 'Öğrenmeye açık olduğun her gün, dünkinden daha donanımlı ve daha güçlüsün.', kaynak: 'Akademik Yolculuk' },
+      { soz: 'İçindeki merak ve öğrenme tutkusu seni her zaman doğru kapılara ulaştıracaktır.', kaynak: 'Keşif Ruhu' },
+      { soz: 'Bir fikrin veya hayalin varsa ona bir şans ver; denemeden ne kadar yükselebileceğini bilemezsin.', kaynak: 'İlk Adım' },
+      { soz: 'Başarı bir gecede gelmez; sabırla suladığın her emek günü geldiğinde çiçek açar.', kaynak: 'Emek ve Sabır' },
+      { soz: 'Bugün kendin için yapacağın küçük bir iyilik, geleceğine verdiğin en güzel söz olur.', kaynak: 'Geleceğe Not' },
+      { soz: 'Senin hikayen, senin emeğin ve senin ışığınla eşsiz; kendi yolunu yürümekten gurur duy.', kaynak: 'Özgünlük' }
     ]
   };
 
@@ -1419,16 +1516,19 @@
   const ilhamKaynakEl = document.getElementById('ilham-kaynak');
   const ilhamYenileBtn = document.getElementById('ilham-yenile');
   let aktifDuygu = 'yorgun';
-  let sonSozIndeksi = -1;
+  let sonSozler = [];
 
   const ilhamGoster = (duygu) => {
     aktifDuygu = duygu;
     const havuz = duyguSozleri[duygu] || duyguSozleri.yorgun;
-    let yeniIndeks = Math.floor(Math.random() * havuz.length);
-    if (havuz.length > 1 && yeniIndeks === sonSozIndeksi) {
-      yeniIndeks = (yeniIndeks + 1) % havuz.length;
+    const adaylar = [];
+    for (let i = 0; i < havuz.length; i++) {
+      if (!sonSozler.includes(i)) adaylar.push(i);
     }
-    sonSozIndeksi = yeniIndeks;
+    const secimHavuzu = adaylar.length ? adaylar : havuz.map((_, i) => i);
+    const yeniIndeks = secimHavuzu[Math.floor(Math.random() * secimHavuzu.length)];
+    sonSozler.push(yeniIndeks);
+    if (sonSozler.length > Math.min(4, havuz.length - 1)) sonSozler.shift();
     ilhamSozEl.textContent = '“' + havuz[yeniIndeks].soz + '”';
     ilhamKaynakEl.textContent = '— ' + havuz[yeniIndeks].kaynak;
   };
@@ -1437,7 +1537,7 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('.duygu-btn').forEach((b) => b.classList.remove('aktif'));
       btn.classList.add('aktif');
-      sonSozIndeksi = -1;
+      sonSozler = [];
       ilhamGoster(btn.dataset.duygu);
     });
   });
