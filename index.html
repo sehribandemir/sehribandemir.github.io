@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Şehriban Demir - Sosyal Hizmet ve Psikoloji öğrencisi kişisel web sitesi ve çizim galerisi.">
+<meta name="description" content="Şehriban Demir - Sosyal Hizmet ve Psikoloji öğrencisi kişisel web sitesi, akademik yolculuğu ve çizim galerisi.">
+<meta name="author" content="Şehriban Demir">
+<meta property="og:title" content="Şehriban Demir | Kişisel Site">
+<meta property="og:description" content="Sosyal Hizmet ve Psikoloji öğrencisi Şehriban Demir'in kişisel web sitesi ve çizim galerisi.">
+<meta property="og:type" content="website">
 <title>Şehriban Demir | Kişisel Site</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7d1d9'/%3E%3Cstop offset='100%25' stop-color='%23fff1a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M32 14l4.5 11.5L48 30l-11.5 4.5L32 46l-4.5-11.5L16 30l11.5-4.5z' fill='%23c9788a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +69,18 @@
     --kontrol-arka: rgba(45, 34, 39, 0.78);
     --golge-renk: rgba(0, 0, 0, 0.38);
     --golge-hover: rgba(0, 0, 0, 0.52);
+  }
+
+  /* Erişilebilirlik: İçeriğe geç ve klavye odak halkası */
+  .skip-link {
+    position: absolute; left: -9999px; top: 12px; z-index: 60;
+    padding: 10px 18px; border-radius: 999px;
+    background: var(--vurgu-koyu); color: #fff; font-weight: 700; text-decoration: none;
+  }
+  .skip-link:focus { left: 16px; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--vurgu-koyu);
+    outline-offset: 3px;
   }
 
   /* Okuma ilerleme çubuğu */
@@ -437,6 +453,18 @@
     border-top: 1px solid var(--kart-kenar);
   }
 
+  .hero-butonlar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 6px; }
+  .hero-butonlar .btn { margin-top: 0; }
+  .eposta-listesi { display: flex; flex-direction: column; gap: 14px; margin-bottom: 10px; }
+  .eposta-satir {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 16px; border-radius: 16px;
+    background: var(--gradyan-yumusak); border: 1px solid var(--kart-kenar);
+  }
+  .eposta-satir .eposta-rozet { margin-bottom: 0; background: var(--beyaz); }
+  .eposta-satir .iletisim-butonlar { gap: 8px; }
+  .eposta-satir .btn { padding: 8px 16px; font-size: .86rem; }
+
   @media (max-width: 720px) {
     .menu-btn { display: inline-flex; }
     nav {
@@ -450,11 +478,31 @@
     .lightbox-yon { width: 38px; height: 38px; }
     .lightbox-onceki { left: 8px; }
     .lightbox-sonraki { right: 8px; }
+    .eposta-satir { justify-content: center; }
+  }
+
+  /* PDF / Yazdırma CV Görünümü */
+  @media print {
+    * { box-shadow: none !important; text-shadow: none !important; }
+    .ilerleme-cubugu, header, .yukari-btn, .lightbox, .hero-butonlar,
+    #cizimler, .iletisim-butonlar, .kopya-durum, .skip-link { display: none !important; }
+    body, .site-kapsayici { background: #fff !important; color: #222 !important; font-size: 10.5pt; line-height: 1.45; }
+    .hero { padding: 12px 0 18px !important; gap: 20px !important; background: #fff !important; border-bottom: 2px solid #e8a0ae; }
+    .avatar-cerceve, .avatar { width: 110px !important; height: 110px !important; }
+    .avatar svg { width: 96px !important; height: 96px !important; }
+    section { padding: 16px 0 !important; background: #fff !important; break-inside: avoid; }
+    .kart, .soz, .iletisim-kart { background: #fff !important; border: 1px solid #e5cbd2 !important; padding: 12px 16px !important; border-radius: 10px !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .bolum-baslik { margin-bottom: 14px !important; text-align: left !important; }
+    .bolum-baslik h2::after { left: 0 !important; transform: none !important; }
+    .eposta-satir { justify-content: flex-start !important; background: #fff !important; border: 0 !important; padding: 2px 0 !important; }
+    footer { background: #fff !important; border-top: 1px solid #e5cbd2 !important; padding: 10px 0 !important; }
   }
 </style>
 </head>
 <body>
 <div class="site-kapsayici" data-theme="light">
+  <a href="#icerik" class="skip-link">İçeriğe geç</a>
   <div class="ilerleme-cubugu" id="ilerleme-cubugu" aria-hidden="true"></div>
 
   <header>
@@ -491,7 +539,8 @@
     </div>
   </header>
 
-  <div class="hero" id="hakkimda">
+  <main id="icerik">
+  <section class="hero" id="hakkimda">
     <div class="hero-sol reveal">
       <div class="avatar-cerceve">
         <div class="avatar">
@@ -603,9 +652,19 @@
         </div>
         <p>Empati, saygı ve sıcakkanlılık. Sosyal biri olmam insanlarla olan iletişimimi kolaylaştırıyor.</p>
       </div>
-      <a class="btn reveal" href="#egitim">Eğitimime Git <span aria-hidden="true">↓</span></a>
+      <div class="hero-butonlar reveal">
+        <a class="btn" href="#egitim">Eğitimime Git <span aria-hidden="true">↓</span></a>
+        <button class="btn btn-ikincil" type="button" id="cv-indir-btn" aria-label="Özgeçmişi PDF olarak indir veya yazdır">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          CV İndir (PDF)
+        </button>
+      </div>
     </div>
-  </div>
+  </section>
 
   <section id="egitim" class="bolum-zemin-acik">
     <div class="bolum-ic">
@@ -617,7 +676,7 @@
               <span class="zaman-okul">İstanbul Sabahattin Zaim Üniversitesi</span>
               <span class="zaman-bolum">Psikoloji (Çift Ana Dal)</span>
             </div>
-            <span class="rozet">2026 – · Devam ediyor</span>
+            <span class="rozet"><time datetime="2026">2026</time> – · Devam ediyor</span>
           </div>
         </div>
         <div class="zaman-oge reveal">
@@ -626,7 +685,7 @@
               <span class="zaman-okul">İstanbul Sabahattin Zaim Üniversitesi</span>
               <span class="zaman-bolum">Sosyal Hizmet</span>
             </div>
-            <span class="rozet">2025 – · Devam ediyor</span>
+            <span class="rozet"><time datetime="2025">2025</time> – · Devam ediyor</span>
           </div>
         </div>
       </div>
@@ -684,9 +743,14 @@
         <div class="kart reveal">
           <div class="kart-baslik-satir">
             <span class="kart-ikon" aria-hidden="true">🎬</span>
-            <h3>Sevdiğim Dizi</h3>
+            <h3>Sevdiğim Diziler &amp; Filmler</h3>
           </div>
-          <p>Daily Dose of Sunshine</p>
+          <ul>
+            <li>Daily Dose of Sunshine</li>
+            <li>Summer Strike</li>
+            <li>Love, Take Two</li>
+            <li>Aşk ve Gurur</li>
+          </ul>
         </div>
         <div class="kart reveal">
           <div class="kart-baslik-satir">
@@ -772,15 +836,27 @@
       <div class="bolum-baslik reveal"><h2>İletişim</h2><p>Merhaba demek için her zaman yazabilirsin</p></div>
       <div class="iletisim-kart reveal">
         <p>Benimle iletişime geçmek ister misin?</p>
-        <div class="eposta-rozet">050325034@std.izu.edu.tr</div>
-        <div class="iletisim-butonlar">
-          <a class="btn" href="mailto:050325034@std.izu.edu.tr">E-posta Gönder</a>
-          <button class="btn btn-ikincil" type="button" id="kopyala-btn" data-eposta="050325034@std.izu.edu.tr">E-postayı Kopyala</button>
+        <div class="eposta-listesi">
+          <div class="eposta-satir">
+            <span class="eposta-rozet">050325034@std.izu.edu.tr</span>
+            <div class="iletisim-butonlar">
+              <a class="btn" href="mailto:050325034@std.izu.edu.tr">Gönder</a>
+              <button class="btn btn-ikincil kopyala-btn" type="button" data-eposta="050325034@std.izu.edu.tr">Kopyala</button>
+            </div>
+          </div>
+          <div class="eposta-satir">
+            <span class="eposta-rozet">sehribandemir0616@gmail.com</span>
+            <div class="iletisim-butonlar">
+              <a class="btn" href="mailto:sehribandemir0616@gmail.com">Gönder</a>
+              <button class="btn btn-ikincil kopyala-btn" type="button" data-eposta="sehribandemir0616@gmail.com">Kopyala</button>
+            </div>
+          </div>
         </div>
         <p class="kopya-durum" id="kopya-durum" aria-live="polite"></p>
       </div>
     </div>
   </section>
+  </main>
 
   <footer>© 2026 · Şehriban Demir · Sevgiyle hazırlandı ✿</footer>
 
@@ -921,31 +997,40 @@
     if (e.key === 'ArrowRight') lightboxGoster(aktifIndeks + 1);
   });
 
+  // CV PDF olarak indir / yazdır
+  const cvIndirBtn = document.getElementById('cv-indir-btn');
+  if (cvIndirBtn) {
+    cvIndirBtn.addEventListener('click', () => window.print());
+  }
+
   // E-posta kopyalama
-  const kopyalaBtn = document.getElementById('kopyala-btn');
+  const kopyalaButonlari = document.querySelectorAll('.kopyala-btn');
   const kopyaDurum = document.getElementById('kopya-durum');
   let kopyaZamanlayici;
-  kopyalaBtn.addEventListener('click', async () => {
-    const eposta = kopyalaBtn.dataset.eposta;
-    try {
-      await navigator.clipboard.writeText(eposta);
-    } catch (e) {
-      const alan = document.createElement('textarea');
-      alan.value = eposta;
-      alan.style.position = 'fixed';
-      alan.style.opacity = '0';
-      document.body.appendChild(alan);
-      alan.select();
-      document.execCommand('copy');
-      alan.remove();
-    }
-    kopyalaBtn.textContent = 'Kopyalandı ✓';
-    kopyaDurum.textContent = eposta + ' panoya kopyalandı.';
-    clearTimeout(kopyaZamanlayici);
-    kopyaZamanlayici = setTimeout(() => {
-      kopyalaBtn.textContent = 'E-postayı Kopyala';
-      kopyaDurum.textContent = '';
-    }, 2500);
+  kopyalaButonlari.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const eposta = btn.dataset.eposta;
+      try {
+        await navigator.clipboard.writeText(eposta);
+      } catch (e) {
+        const alan = document.createElement('textarea');
+        alan.value = eposta;
+        alan.style.position = 'fixed';
+        alan.style.opacity = '0';
+        document.body.appendChild(alan);
+        alan.select();
+        document.execCommand('copy');
+        alan.remove();
+      }
+      kopyalaButonlari.forEach((b) => { b.textContent = 'Kopyala'; });
+      btn.textContent = 'Kopyalandı ✓';
+      kopyaDurum.textContent = eposta + ' panoya kopyalandı.';
+      clearTimeout(kopyaZamanlayici);
+      kopyaZamanlayici = setTimeout(() => {
+        btn.textContent = 'Kopyala';
+        kopyaDurum.textContent = '';
+      }, 2500);
+    });
   });
 </script>
 </body>
