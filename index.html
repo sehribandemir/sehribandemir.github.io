@@ -1183,19 +1183,19 @@
         </div>
         <p class="kedi-alt">Hayatımın en sevdiğim dostları. Onları izlemek bile bana iyi geliyor.</p>
         <div class="kedi-grid">
-          <figure class="kedi-kare reveal">
+          <figure class="kedi-kare">
             <img src="images/kedi1.jpg" alt="Turuncu beyaz anne kedi ve iki yavrusu" loading="lazy">
           </figure>
-          <figure class="kedi-kare reveal">
+          <figure class="kedi-kare">
             <img src="images/kedi2.jpg" alt="Minder üzerinde uzanan siyah beyaz kedi" loading="lazy">
           </figure>
-          <figure class="kedi-kare reveal">
+          <figure class="kedi-kare">
             <img src="images/kedi3.jpg" alt="Koltukta uyuyan tekir kedi" loading="lazy">
           </figure>
-          <figure class="kedi-kare reveal">
+          <figure class="kedi-kare">
             <img src="images/kedi4.jpg" alt="Mavi halı üzerinde uzanan sarman kedi" loading="lazy">
           </figure>
-          <figure class="kedi-kare reveal">
+          <figure class="kedi-kare">
             <img src="images/kedi5.jpg" alt="Kamelyada masa üstündeki tekir kedi" loading="lazy">
           </figure>
         </div>
@@ -1833,6 +1833,7 @@
         if (acilacak) {
           kutu.removeAttribute('hidden');
           kutu.classList.add('gorundu');
+          kutu.querySelectorAll('.reveal').forEach((el) => el.classList.add('gorundu'));
           kutu.scrollIntoView({ behavior: 'smooth', block: 'center' });
           btn.setAttribute('aria-expanded', 'true');
         }
