@@ -1366,9 +1366,10 @@
     gap: 20px;
   }
   #biraz-ben .kart { border-radius: 18px; padding: 26px 28px; }
+  #biraz-ben .kart:nth-child(2) { grid-column: span 2; }
   #biraz-ben .kart:nth-child(3) { grid-column: span 2; }
   #biraz-ben .kart:nth-child(4) {
-    grid-column: span 2;
+    grid-column: span 1;
     background: var(--gradyan-yumusak);
     border-color: var(--kart-kenar);
   }
@@ -1427,7 +1428,7 @@
     .zaman-cizgisi { grid-template-columns: 1fr; }
     .editoryal-ikili { grid-template-columns: 1fr; }
     #biraz-ben .kart-grid { grid-template-columns: 1fr; }
-    #biraz-ben .kart:nth-child(3), #biraz-ben .kart:nth-child(4) { grid-column: auto; }
+    #biraz-ben .kart:nth-child(2), #biraz-ben .kart:nth-child(3), #biraz-ben .kart:nth-child(4) { grid-column: auto; }
     .iletisim-kart { grid-template-columns: 1fr; padding: 28px 22px; gap: 20px; }
   }
   @media (max-width: 640px) {
