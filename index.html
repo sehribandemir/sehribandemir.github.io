@@ -24,25 +24,25 @@
     border-radius: 999px; border: 2px solid #fff7f2;
   }
   .site-kapsayici {
-    --gradyan: linear-gradient(120deg, #f7d1d9 0%, #fde3c0 52%, #fff1a8 100%);
-    --gradyan-yumusak: linear-gradient(135deg, rgba(247, 209, 217, 0.35) 0%, rgba(253, 227, 192, 0.32) 50%, rgba(255, 241, 168, 0.35) 100%);
-    --gradyan-dikey: linear-gradient(160deg, #e8a0ae 0%, #f4c88c 50%, #f5dc7a 100%);
-    --vurgu: #e8a0ae;
-    --vurgu-koyu: #b86276;
-    --metin: #3d2e34;
-    --metin-acik: #725f67;
+    --gradyan: linear-gradient(125deg, #f6d5de 0%, #fce5cb 52%, #fdf0bd 100%);
+    --gradyan-yumusak: linear-gradient(135deg, rgba(246, 213, 222, 0.36) 0%, rgba(252, 229, 203, 0.34) 50%, rgba(253, 240, 189, 0.36) 100%);
+    --gradyan-dikey: linear-gradient(155deg, #df91a4 0%, #eec088 52%, #eed47a 100%);
+    --vurgu: #df91a4;
+    --vurgu-koyu: #a8556b;
+    --metin: #32242a;
+    --metin-acik: #6f5d65;
     --beyaz: #ffffff;
-    --zemin: #fffdf9;
-    --zemin-krem: linear-gradient(180deg, #fffdf9 0%, #fff6e9 100%);
-    --kart-arka: rgba(255, 255, 255, 0.82);
-    --kart-kenar: rgba(232, 160, 174, 0.32);
-    --header-arka: rgba(255, 249, 244, 0.84);
-    --hero-isik-1: rgba(255, 241, 168, 0.72);
-    --hero-isik-2: rgba(247, 209, 217, 0.72);
+    --zemin: #fdfaf7;
+    --zemin-krem: linear-gradient(180deg, #fdfaf7 0%, #fbf3ea 100%);
+    --kart-arka: rgba(255, 255, 255, 0.84);
+    --kart-kenar: rgba(218, 152, 169, 0.28);
+    --header-arka: rgba(253, 248, 244, 0.86);
+    --hero-isik-1: rgba(253, 236, 178, 0.65);
+    --hero-isik-2: rgba(246, 208, 219, 0.68);
     --avatar-ic: #ffffff;
-    --kontrol-arka: rgba(255, 255, 255, 0.78);
-    --golge-renk: rgba(196, 128, 144, 0.16);
-    --golge-hover: rgba(196, 128, 144, 0.26);
+    --kontrol-arka: rgba(255, 255, 255, 0.82);
+    --golge-renk: rgba(164, 102, 120, 0.10);
+    --golge-hover: rgba(164, 102, 120, 0.20);
     --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
     --sans: "Plus Jakarta Sans", "Segoe UI", Tahoma, Arial, sans-serif;
     font-family: var(--sans);
@@ -1026,6 +1026,128 @@
     .hero::before, .hero::after, .avatar-cerceve, .yuzen-rozet { animation: none; }
     .btn::after { display: none; }
   }
+
+  /* ---- Kutuların Bento & Editoryal Yerleşimi ---- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(260px, 330px) minmax(0, 650px);
+    align-items: center;
+    justify-content: center;
+    gap: 54px;
+    padding: 84px 6% 92px;
+  }
+  .hero-sol { max-width: 100%; }
+  .hero-sag {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+  }
+  .hero-sag .kart:first-child {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 3.5px solid var(--vurgu);
+    background: linear-gradient(135deg, var(--kart-arka) 0%, rgba(253, 245, 247, 0.9) 100%);
+  }
+  .site-kapsayici[data-theme="dark"] .hero-sag .kart:first-child {
+    background: linear-gradient(135deg, var(--kart-arka) 0%, rgba(48, 34, 40, 0.88) 100%);
+  }
+  .hero-sag .kart {
+    border-left: 1px solid var(--kart-kenar);
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.72),
+      0 4px 18px -4px var(--golge-renk),
+      0 14px 34px -8px var(--golge-renk);
+  }
+  .hero-butonlar {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  .editoryal-ikili {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .editoryal-ikili .soz {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 24px;
+    padding: 34px 36px;
+  }
+  .editoryal-ikili .dusunce-kart {
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #biraz-ben .kart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  #biraz-ben .kart {
+    border-radius: 24px;
+    padding: 26px 28px;
+  }
+
+  .notlar-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .notlar-grid .not-kart:nth-child(1),
+  .notlar-grid .not-kart:nth-child(2) {
+    grid-column: span 3;
+  }
+  .notlar-grid .not-kart:nth-child(3),
+  .notlar-grid .not-kart:nth-child(4),
+  .notlar-grid .not-kart:nth-child(5) {
+    grid-column: span 2;
+  }
+  .not-kart {
+    border-radius: 22px;
+    padding: 24px 26px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 6px 22px -4px var(--golge-renk);
+  }
+
+  .zaman-oge .kart {
+    border-radius: 22px;
+    padding: 22px 26px;
+  }
+  .duygu-kutu {
+    margin-top: 34px;
+    border-radius: 26px;
+    padding: 34px 32px;
+  }
+
+  @media (max-width: 920px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding: 60px 5% 68px;
+    }
+    .hero-sol { margin: 0 auto; }
+    .hero-sag { max-width: 680px; margin: 0 auto; }
+    .editoryal-ikili { grid-template-columns: 1fr; }
+    .notlar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .notlar-grid .not-kart:nth-child(n) { grid-column: auto; }
+    .notlar-grid .not-kart:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .hero-sag { grid-template-columns: 1fr; }
+    #biraz-ben .kart-grid { grid-template-columns: 1fr; }
+    .notlar-grid { grid-template-columns: 1fr; }
+    .notlar-grid .not-kart:last-child { grid-column: auto; }
+  }
 </style>
 </head>
 <body>
@@ -1280,16 +1402,18 @@
   <section id="sosyal-hizmet" class="bolum-zemin-krem">
     <div class="bolum-ic">
       <div class="bolum-baslik reveal"><span class="bolum-ust-etiket">✦ İnsan &amp; Toplum</span><h2>Sosyal Hizmet Hakkında</h2><p>İnsana ve topluma dokunan bakış açım</p></div>
-      <div class="soz reveal">
-        <blockquote>"Kişinin kazandığı iyilik, herkes için kazanılmadıkça güvencede değildir."</blockquote>
-        <cite>Jane Addams (Türkçe'ye uyarlanmıştır)</cite>
-      </div>
-      <div class="kart dusunce-kart reveal">
-        <div class="kart-baslik-satir">
-          <span class="kart-ikon" aria-hidden="true">🌿</span>
-          <h3>Benim Düşüncelerim</h3>
+      <div class="editoryal-ikili">
+        <div class="soz reveal">
+          <blockquote>"Kişinin kazandığı iyilik, herkes için kazanılmadıkça güvencede değildir."</blockquote>
+          <cite>Jane Addams (Türkçe'ye uyarlanmıştır)</cite>
         </div>
-        <p>Gerçek destek, birini düzeltmeye çalışmak değil, onu olduğu gibi anlamaya çalışmaktır.</p>
+        <div class="kart dusunce-kart reveal">
+          <div class="kart-baslik-satir">
+            <span class="kart-ikon" aria-hidden="true">🌿</span>
+            <h3>Benim Düşüncelerim</h3>
+          </div>
+          <p>Gerçek destek, birini düzeltmeye çalışmak değil, onu olduğu gibi anlamaya çalışmaktır.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1297,16 +1421,18 @@
   <section id="psikoloji" class="bolum-zemin-acik">
     <div class="bolum-ic">
       <div class="bolum-baslik reveal"><span class="bolum-ust-etiket">✦ İç Dünya</span><h2>Psikoloji Hakkında</h2><p>İç dünyayı anlama yolculuğu</p></div>
-      <div class="soz reveal">
-        <blockquote>"Kendimi olduğum gibi kabul ettiğimde değişebildiğimi fark ettim."</blockquote>
-        <cite>Carl Rogers'ın düşüncesinden esinlenilmiştir</cite>
-      </div>
-      <div class="kart dusunce-kart reveal">
-        <div class="kart-baslik-satir">
-          <span class="kart-ikon" aria-hidden="true">✨</span>
-          <h3>Benim Düşüncelerim</h3>
+      <div class="editoryal-ikili">
+        <div class="soz reveal">
+          <blockquote>"Kendimi olduğum gibi kabul ettiğimde değişebildiğimi fark ettim."</blockquote>
+          <cite>Carl Rogers'ın düşüncesinden esinlenilmiştir</cite>
         </div>
-        <p>Kendimi takdir etmenin, başkasının beni takdir etmesinden daha değerli olduğunu öğrendim.</p>
+        <div class="kart dusunce-kart reveal">
+          <div class="kart-baslik-satir">
+            <span class="kart-ikon" aria-hidden="true">✨</span>
+            <h3>Benim Düşüncelerim</h3>
+          </div>
+          <p>Kendimi takdir etmenin, başkasının beni takdir etmesinden daha değerli olduğunu öğrendim.</p>
+        </div>
       </div>
 
       <div class="duygu-kutu reveal" id="ilham-kosesi">
